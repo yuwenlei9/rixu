@@ -1,0 +1,15 @@
+name: ✨ 功能建议
+description: 提出一个新想法
+title: "[建议] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: 你想解决什么问题？, placeholder: "使用场景是…，现在的不便之处是…"}
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes: {label: 你的想法}
+  - type: dropdown
+    id: area
+    attributes: {label: 相关模块, options: [今日/任务, 倒计时, 习惯, 日记/便签, 日历农历, 番茄钟, AI 助手, 主题自定义, 通知/小部件, 其他]}

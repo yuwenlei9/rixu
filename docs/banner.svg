@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#faf6ee"/><stop offset=".55" stop-color="#eef4ff"/><stop offset="1" stop-color="#e7f6ef"/>
+</linearGradient></defs>
+<rect width="1280" height="360" rx="28" fill="url(#g)"/>
+<circle cx="1140" cy="40" r="190" fill="#3b82f6" opacity=".14"/>
+<circle cx="90" cy="340" r="160" fill="#f5c542" opacity=".22"/>
+<rect x="110" y="86" width="118" height="118" rx="34" fill="#2563eb"/>
+<rect x="136" y="112" width="34" height="13" rx="6" fill="#93c5fd"/>
+<path d="M136 150 L162 178 L202 118" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="178" font-family="'Noto Serif CJK SC',serif" font-size="96" font-weight="700" fill="#292524">日序</text>
+<text x="472" y="178" font-family="system-ui,sans-serif" font-size="46" font-weight="700" fill="#2563eb">Rixu</text>
+<text x="114" y="272" font-family="'Noto Serif CJK SC',serif" font-size="38" fill="#44403c">高效 · 简洁可靠 · 可玩性高</text>
+<text x="114" y="322" font-family="system-ui,sans-serif" font-size="25" fill="#78716c">Offline-first daily planner · Android + Windows · BYOK AI</text>
+<g font-family="'Noto Serif CJK SC',serif" font-size="24" fill="#44403c" text-anchor="middle">
+<rect x="760" y="96" width="196" height="52" rx="26" fill="#fff" opacity=".85"/><text x="858" y="131">⏳ 倒计时</text>
+<rect x="976" y="96" width="196" height="52" rx="26" fill="#fff" opacity=".85"/><text x="1074" y="131">✓ 任务习惯</text>
+<rect x="760" y="168" width="196" height="52" rx="26" fill="#fff" opacity=".85"/><text x="858" y="203">🌙 日记便签</text>
+<rect x="976" y="168" width="196" height="52" rx="26" fill="#fff" opacity=".85"/><text x="1074" y="203">✨ AI 助手</text>
+<rect x="868" y="240" width="196" height="52" rx="26" fill="#2563eb"/><text x="966" y="275" fill="#fff">离线 · 无账号</text>
+</g></svg>

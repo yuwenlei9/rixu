@@ -1,3 +1,16 @@
+<p align="center"><img src="docs/banner.svg" alt="Rixu" width="100%"></p>
+
+<p align="center">
+  <a href="https://github.com/yuwenlei9/rixu/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/yuwenlei9/rixu?style=flat-square&color=2563eb"></a>
+  <a href="https://github.com/yuwenlei9/rixu/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/yuwenlei9/rixu/total?style=flat-square&color=10b981"></a>
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20Web-44403c?style=flat-square">
+  <img alt="Offline first" src="https://img.shields.io/badge/offline--first-no%20account-f59e0b?style=flat-square">
+  <a href="LICENSE"><img alt="License CC BY-NC 4.0" src="https://img.shields.io/badge/license-CC%20BY--NC%204.0-78716c?style=flat-square"></a>
+  <a href="https://github.com/yuwenlei9/rixu/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/yuwenlei9/rixu?style=flat-square&color=f5c542"></a>
+</p>
+
+<p align="center"><a href="https://github.com/yuwenlei9/rixu/releases/latest"><img alt="ダウンロード" src="https://img.shields.io/badge/%E2%AC%87%20ダウンロード-Android%20%2F%20Windows-2563eb?style=for-the-badge"></a></p>
+
 # 日序 Rixu
 
 [中文](README.md) · [English](README.en.md) · **日本語**

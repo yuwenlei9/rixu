@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🔒 安全漏洞私下报告
+    url: https://github.com/yuwenlei9/rixu/blob/main/SECURITY.md
+    about: 请勿公开 Issue，按 SECURITY.md 私下联系
+  - name: 💼 商用授权
+    url: https://github.com/yuwenlei9/rixu/issues/new?title=%5B%E5%95%86%E7%94%A8%E6%8E%88%E6%9D%83%5D
+    about: CC BY-NC 非商业许可，商用需作者书面同意

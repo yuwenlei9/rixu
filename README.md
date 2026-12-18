@@ -1,28 +1,43 @@
-# 日序 Rixu
+<p align="center"><img src="docs/banner.svg" alt="日序 Rixu — 高效、简洁可靠、可玩性高" width="100%"></p>
 
-**中文** · [English](README.en.md) · [日本語](README.ja.md)
+<p align="center">
+  <a href="https://github.com/yuwenlei9/rixu/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/yuwenlei9/rixu?style=flat-square&color=2563eb"></a>
+  <a href="https://github.com/yuwenlei9/rixu/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/yuwenlei9/rixu/total?style=flat-square&color=10b981"></a>
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20Web-44403c?style=flat-square">
+  <img alt="Offline first" src="https://img.shields.io/badge/offline--first-no%20account-f59e0b?style=flat-square">
+  <a href="LICENSE"><img alt="License CC BY-NC 4.0" src="https://img.shields.io/badge/license-CC%20BY--NC%204.0-78716c?style=flat-square"></a>
+  <a href="https://github.com/yuwenlei9/rixu/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/yuwenlei9/rixu?style=flat-square&color=f5c542"></a>
+</p>
 
-> 高效、简洁可靠、可玩性高 —— 一款完全可自定义、离线优先的每日计划软件。
+<p align="center"><b>中文</b> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a></p>
 
-日序把任务、倒计时、习惯、日记、便签、日历、番茄钟和 AI 助手装进一个应用里，手机和电脑各有适合自己的布局。核心设计原则只有三条：**高效**（随口就记、一步创建）、**简洁可靠**（离线可用、数据在自己手里）、**可玩性高**（主题、陪伴、布局、插件全部可自定义）。
+<p align="center"><b>一款完全可自定义、离线优先的每日计划软件</b><br>
+任务 · 倒计时 · 习惯 · 日记 · 便签 · 农历日历 · 番茄钟 · AI 助手，一个应用装下</p>
 
-当前版本：**3.6.15**（build 30615，数据 schema v7）
+<p align="center">
+  <a href="https://github.com/yuwenlei9/rixu/releases/latest"><img alt="下载 Android APK" src="https://img.shields.io/badge/%E2%AC%87%20Android%20APK-%E4%B8%8B%E8%BD%BD-2563eb?style=for-the-badge"></a>
+  <a href="https://github.com/yuwenlei9/rixu/releases/latest"><img alt="下载 Windows 安装包" src="https://img.shields.io/badge/%E2%AC%87%20Windows-%E4%B8%8B%E8%BD%BD-10b981?style=for-the-badge"></a>
+  <a href="src/index.html"><img alt="单文件网页版" src="https://img.shields.io/badge/%E7%BD%91%E9%A1%B5%E7%89%88-%E5%8D%95%E6%96%87%E4%BB%B6-f59e0b?style=for-the-badge"></a>
+</p>
 
-## 截图
-
-| 手机今日页 | 清单四象限 | 习惯 |
-|---|---|---|
-| ![手机今日](screenshots/today.jpg) | ![清单](screenshots/list.jpg) | ![习惯](screenshots/habit.jpg) |
-
-| 设置 | AI 助手 | AI 余额与花费 |
-|---|---|---|
-| ![设置](screenshots/settings.jpg) | ![AI 助手](screenshots/ai-assistant.jpg) | ![AI 余额](screenshots/ai-balance.jpg) |
-
-| AI 功能 | 电脑今日页 |
+| ✨ 为什么选日序 | |
 |---|---|
-| ![AI 功能](screenshots/ai-features.jpg) | ![电脑今日](screenshots/desktop.png) |
+| 🚀 **高效** | 随口就记、一步创建，自然语言解析「明早八点取药」；今日首屏一眼看全 |
+| 🔒 **简洁可靠** | 离线可用、无后端无账号，数据在自己手里；加密备份、密钥进系统密钥库 |
+| 🎨 **可玩性高** | 五主题逐色自定义、全站界面自由编辑、原创陪伴「小序」、声明式插件 |
+| 🤖 **AI 助手** | BYOK 自带密钥（DeepSeek/智谱/Kimi/Ollama…），一句话建任务、分类、安排今天 |
+| ⏳ **倒计时** | Days Matter 式大数字、农历节假日、桌面小部件、闹钟级提醒、流体云通知岛 |
 
-> 截图全部使用示例数据（图中标注「示例数据」），不含真实任务、倒计时与账户余额；AI 余额为演示数值。素材来源见 [docs/ASSETS.md](docs/ASSETS.md)。
+<p align="center">
+  <img src="screenshots/today.jpg" width="19%" alt="今日">
+  <img src="screenshots/list.jpg" width="19%" alt="清单">
+  <img src="screenshots/habit.jpg" width="19%" alt="习惯">
+  <img src="screenshots/ai-assistant.jpg" width="19%" alt="AI 助手">
+  <img src="screenshots/settings.jpg" width="19%" alt="设置">
+</p>
+<p align="center"><img src="screenshots/desktop.png" width="82%" alt="电脑今日页"></p>
+
+> 截图全部使用示例数据，不含真实任务与账户余额。素材来源见 [docs/ASSETS.md](docs/ASSETS.md)。当前版本 **3.6.15**（build 30615，schema v7）。
 
 ## 功能一览
 
