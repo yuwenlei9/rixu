@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>日序</AssemblyName>
+    <RootNamespace>RixuExp</RootNamespace>
+    <Version>3.6.15</Version>
+    <FileVersion>3.6.15.30615</FileVersion>
+    <Product>日序</Product>
+    <Description>日序 Windows 宿主（WebView2），build 3.6.15</Description>
+    <!-- publish defaults (also passed on CLI) -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <SelfContained>true</SelfContained>
+    <PublishTrimmed>false</PublishTrimmed>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 唯一源 html，原样内嵌，不改内容 -->
+    <EmbeddedResource Include="../../src/index.html" LogicalName="index.html" />
+    <EmbeddedResource Include="app.png" LogicalName="app.png" />
+  </ItemGroup>
+
+</Project>

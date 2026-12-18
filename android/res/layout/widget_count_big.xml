@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 大尺寸：倒计时 hero + 今日任务双显（勾选直接完成，点行打开任务） -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="@drawable/widget_bg">
+    <LinearLayout android:id="@+id/wHero" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/wTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="日序倒计时" android:textSize="16sp" android:textStyle="bold"
+                android:textColor="#FFFFFF" android:maxLines="1" android:ellipsize="end"/>
+            <TextView android:id="@+id/wSub" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="日序" android:textSize="11.5sp" android:textColor="#D8E6FF" android:maxLines="1"/>
+        </LinearLayout>
+        <TextView android:id="@+id/wDays" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="—" android:textSize="44sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+        <TextView android:id="@+id/wUnit" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="天" android:textSize="13sp" android:textStyle="bold" android:textColor="#FFD98A"
+            android:layout_marginStart="3dp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/wTaskHead" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="今日任务" android:textSize="12sp" android:textStyle="bold" android:textColor="#FFD98A"
+        android:layout_marginTop="8dp" android:layout_marginBottom="2dp"/>
+
+    <LinearLayout android:id="@+id/wRow0" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="3dp" android:paddingBottom="3dp">
+        <TextView android:id="@+id/wCheck0" android:layout_width="30dp" android:layout_height="30dp"
+            android:gravity="center" android:text="○" android:textSize="17sp" android:textColor="#FFD98A"/>
+        <TextView android:id="@+id/wTask0" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="" android:textSize="13.5sp" android:textColor="#FFFFFF"
+            android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/wTime0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="" android:textSize="11.5sp" android:textColor="#D8E6FF"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/wRow1" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="3dp" android:paddingBottom="3dp">
+        <TextView android:id="@+id/wCheck1" android:layout_width="30dp" android:layout_height="30dp"
+            android:gravity="center" android:text="○" android:textSize="17sp" android:textColor="#FFD98A"/>
+        <TextView android:id="@+id/wTask1" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="" android:textSize="13.5sp" android:textColor="#FFFFFF"
+            android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/wTime1" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="" android:textSize="11.5sp" android:textColor="#D8E6FF"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/wRow2" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="3dp" android:paddingBottom="3dp">
+        <TextView android:id="@+id/wCheck2" android:layout_width="30dp" android:layout_height="30dp"
+            android:gravity="center" android:text="○" android:textSize="17sp" android:textColor="#FFD98A"/>
+        <TextView android:id="@+id/wTask2" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="" android:textSize="13.5sp" android:textColor="#FFFFFF"
+            android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/wTime2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="" android:textSize="11.5sp" android:textColor="#D8E6FF"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/wRow3" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="3dp" android:paddingBottom="3dp">
+        <TextView android:id="@+id/wCheck3" android:layout_width="30dp" android:layout_height="30dp"
+            android:gravity="center" android:text="○" android:textSize="17sp" android:textColor="#FFD98A"/>
+        <TextView android:id="@+id/wTask3" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="" android:textSize="13.5sp" android:textColor="#FFFFFF"
+            android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/wTime3" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="" android:textSize="11.5sp" android:textColor="#D8E6FF"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/wRow4" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="3dp" android:paddingBottom="3dp">
+        <TextView android:id="@+id/wCheck4" android:layout_width="30dp" android:layout_height="30dp"
+            android:gravity="center" android:text="○" android:textSize="17sp" android:textColor="#FFD98A"/>
+        <TextView android:id="@+id/wTask4" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="" android:textSize="13.5sp" android:textColor="#FFFFFF"
+            android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/wTime4" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="" android:textSize="11.5sp" android:textColor="#D8E6FF"/>
+    </LinearLayout>
+    <TextView android:id="@+id/wEmpty" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="今天没有任务，点开日序添加" android:textSize="12.5sp" android:textColor="#D8E6FF"
+        android:paddingTop="4dp"/>
+</LinearLayout>

@@ -1,7 +1,21 @@
+# 构建产物
 *.apk
 *.exe
+*.idsig
+*.dex
+*.class
+android/out/
+android/assets/index.html
+windows/publish/
+windows/RixuExp/bin/
+windows/RixuExp/obj/
+# 签名与密钥（绝不进仓库）
 *.keystore
 *.jks
+*.pfx
+keystore-password*.txt
+local.properties
+# 其它
 *.bak.html
 node_modules/
 .DS_Store

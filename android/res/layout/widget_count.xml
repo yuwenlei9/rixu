@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 小尺寸：倒计时大数字（Days Matter 式） -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:background="@drawable/widget_bg">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/wTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="日序倒计时" android:textSize="15sp" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/wSub" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="日序" android:textSize="11sp" android:textColor="#D8E6FF" android:maxLines="1"/>
+    </LinearLayout>
+    <TextView android:id="@+id/wDays" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="—" android:textSize="38sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+    <TextView android:id="@+id/wUnit" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="天" android:textSize="13sp" android:textStyle="bold" android:textColor="#FFD98A"
+        android:layout_marginStart="3dp"/>
+</LinearLayout>

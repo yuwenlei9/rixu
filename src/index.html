@@ -2000,8 +2000,123 @@ const wallpapers={white:'清白',mist:'雾蓝',mint:'薄荷',cream:'奶杏',lila
 const banners={lake:'湖光',dawn:'朝霞',hills:'青野',night:'星夜',simple:'纯色'};
 let view='list',wall='white',cover='lake',photoKind='wall',dragTask='',templatePick=null;
 const pictures={};
-function preference(name,dflt=''){if(name.startsWith('image.'))return artwork[name]||dflt;try{return localStorage.getItem(key+'.'+name)||dflt}catch{return dflt}}
-function remember(name,value){if(name.startsWith('image.')){artwork[name]=value;return true}try{localStorage.setItem(key+'.'+name,value);return true}catch{return false}}
+function rawPreference65(name,dflt=''){if(name.startsWith('image.'))return artwork[name]||dflt;try{return localStorage.getItem(key+'.'+name)||dflt}catch{return dflt}}
+function rawRemember65(name,value){if(name.startsWith('image.')){artwork[name]=value;return true}try{localStorage.setItem(key+'.'+name,value);return true}catch{return false}}
+/* ===== 3.6.15 AI 密钥系统密钥库 =====
+   安卓：宿主 Android Keystore（AES-GCM 密钥不出 Keystore，密文存私有 prefs）；
+   Windows：宿主 DPAPI（CurrentUser）加密文件，启动时经 document-created 脚本注入一次；
+   网页版/无桥：只能明文存浏览器 localStorage，保存时明确警告。
+   localStorage 的 ai37 只存地址/模型/域名绑定，密钥本体不落明文（无桥时除外且打 plain 标记）。 */
+const vault65={loaded:false,secret:'',host:'',backend:'',plainWarned:false,confirmed:new Set(),verified:new Set()};
+const AI_PRESET_HOSTS65=new Set(['api.deepseek.com','api.openai.com','dashscope.aliyuncs.com','open.bigmodel.cn','api.moonshot.cn','api.siliconflow.cn','127.0.0.1','localhost']);
+const hostOf65=u=>{try{return new URL(String(u||'')).hostname}catch{return ''}};
+function vaultLoad65(){
+ if(vault65.loaded)return vault65;vault65.loaded=true;
+ try{
+  if(android){
+   const r=JSON.parse(window.prompt('rixu.vaultget','')||'{}');
+   if(r&&r.ok){vault65.backend='keystore';vault65.secret=r.secret||'';vault65.host=r.host||''}
+  }else if(window.__rixuVault&&window.__rixuVault.backend==='dpapi'){
+   vault65.backend='dpapi';vault65.secret=window.__rixuVault.secret||'';vault65.host=window.__rixuVault.host||'';
+   try{delete window.__rixuVault}catch{window.__rixuVault=null}
+  }
+ }catch{}
+ return vault65;
+}
+function vaultSet65(secret,host){
+ vaultLoad65();
+ try{
+  if(vault65.backend==='keystore'){
+   if(window.prompt('rixu.vaultset',JSON.stringify({secret,host}))!=='ok')return false;
+  }else if(vault65.backend==='dpapi'){
+   window.chrome.webview.postMessage('vault-set:'+JSON.stringify({secret,host}));
+  }else return false;
+ }catch{return false}
+ vault65.secret=secret;vault65.host=host;return true;
+}
+function vaultClear65(){
+ vaultLoad65();
+ try{
+  if(vault65.backend==='keystore')window.prompt('rixu.vaultclear','');
+  else if(vault65.backend==='dpapi')window.chrome.webview.postMessage('vault-clear');
+ }catch{}
+ vault65.secret='';vault65.host='';
+}
+function vaultNote65(){
+ const b=vaultLoad65().backend;
+ if(b==='keystore')return '🔐 密钥存于安卓系统密钥库（Android Keystore 加密），不进备份、导出自动剥离。';
+ if(b==='dpapi')return '🔐 密钥存于 Windows DPAPI（当前用户加密），不进备份、导出自动剥离。';
+ return '⚠️ 当前为网页版/无系统密钥库：勾选保存后密钥将以明文存在浏览器本地存储，同一浏览器里能读到本地数据的人可取走。建议用安卓/Windows 版，或不勾保存、每次手填。';
+}
+window.__vault65={vaultLoad65,vaultNote65};
+function aiMeta65(){try{return JSON.parse(rawPreference65('ai37','{}'))||{}}catch{return{}}}
+function preference(name,dflt=''){
+ if(name!=='ai37')return rawPreference65(name,dflt);
+ const meta=aiMeta65();
+ if(!meta.url&&!meta.secret&&!meta.vault)return rawPreference65(name,dflt);
+ const v=vaultLoad65(),host=hostOf65(meta.url);
+ if(meta.secret){
+  /* 旧版明文迁移：有桥立即搬进系统密钥库并抹掉本地明文 */
+  if(v.backend&&vaultSet65(meta.secret,host)){
+   const clean={...meta,host,vault:v.backend};delete clean.secret;delete clean.plain;
+   rawRemember65('ai37',JSON.stringify(clean));
+   return JSON.stringify({...clean,secret:vault65.secret});
+  }
+  meta.plain=1;return JSON.stringify(meta);
+ }
+ if(v.backend&&v.secret&&(!meta.host||meta.host===v.host)&&host===v.host)meta.secret=v.secret;
+ /* 域名与密钥绑定不一致（改过域名）：不回填旧密钥，必须重新填写并复验 */
+ return JSON.stringify(meta);
+}
+function remember(name,value){
+ if(name!=='ai37')return rawRemember65(name,value);
+ if(!value){vaultClear65();return rawRemember65('ai37','')}
+ let meta;try{meta=JSON.parse(value)||{}}catch{return rawRemember65(name,value)}
+ const host=hostOf65(meta.url),secret=String(meta.secret||''),old=aiMeta65(),v=vaultLoad65();
+ meta.host=host;
+ if(old.host===host||hostOf65(old.url)===host){
+  if(old.confirmedHost)meta.confirmedHost=old.confirmedHost;
+  if(old.verifiedHost)meta.verifiedHost=old.verifiedHost;
+ }else{delete meta.confirmedHost;delete meta.verifiedHost}
+ if(secret){
+  if(v.backend){
+   if(vaultSet65(secret,host)){delete meta.secret;delete meta.plain;meta.vault=v.backend}
+   else{delete meta.secret;meta.vault='failed';
+    try{toast('⚠️ 系统密钥库写入失败，密钥未保存（不会改存明文），请重试或重启应用')}catch{}}
+  }else{
+   meta.plain=1;delete meta.vault;
+   if(!vault65.plainWarned){vault65.plainWarned=true;
+    try{toast('⚠️ 无系统密钥库：密钥将明文保存在浏览器本地存储，建议改用安卓/Windows 版')}catch{}}
+  }
+ }else{
+  delete meta.vault;delete meta.plain;
+  /* 改域名后密钥已清空：连系统密钥库里的旧密钥一起清，防止被新域名复用 */
+  if(v.secret&&v.host!==host)vaultClear65();
+ }
+ return rawRemember65('ai37',JSON.stringify(meta));
+}
+/* 自定义接口域名：首次确认 + 未复验禁止发送（改域名清密钥后必须先测试连接） */
+async function aiHostGate65(host,isSend){
+ if(!host||AI_PRESET_HOSTS65.has(host))return;
+ const meta=aiMeta65();
+ const confirmed=vault65.confirmed.has(host)||meta.confirmedHost===host;
+ const verified=vault65.verified.has(host)||meta.verifiedHost===host;
+ if(!confirmed){
+  const desc='这是你首次使用自定义接口域名：'+host+'\n你的 API 密钥和发送内容将直达该域名，日序无法核实其运营方。\n请确认域名拼写无误、且是你信任的服务商；不要把密钥填给来历不明的地址。';
+  const ok=window.askConfirm39?await window.askConfirm39('自定义接口域名确认',desc,'确认信任该域名'):window.confirm(desc);
+  if(!ok)throw Error('已取消：未确认自定义域名 '+host);
+  vault65.confirmed.add(host);
+  if(meta.url&&hostOf65(meta.url)===host)remember('ai37',JSON.stringify({...JSON.parse(preference('ai37','{}')),confirmedHost:host}));
+ }
+ if(isSend&&!(vault65.verified.has(host)||aiMeta65().verifiedHost===host))
+  throw Error('自定义域名 '+host+' 尚未验证：请先点「测试连接」成功后再发送（更换域名后需重新填密钥并复验）');
+}
+function aiMarkVerified65(host){
+ if(!host)return;vault65.verified.add(host);vault65.confirmed.add(host);
+ const meta=aiMeta65();
+ if(meta.url&&hostOf65(meta.url)===host&&meta.verifiedHost!==host)
+  remember('ai37',JSON.stringify({...JSON.parse(preference('ai37','{}')),confirmedHost:host,verifiedHost:host}));
+}
 function saveLocal(){commit()}
 function setupUpgrade(){
   const last='list';
@@ -2451,7 +2566,7 @@ function commit(assets={}){
  else if(!pendingWrites&&!failed)setStatus('本地保存')
 }
 function exportPack(){
- commit();const output=safe({version:7,schema:7,appVersion:'3.6.14',build:30614,exportedAt:new Date().toISOString(),...db})
+ commit();const output=safe({version:7,schema:7,appVersion:'3.6.15',build:30615,exportedAt:new Date().toISOString(),...db})
  // Skip unconfigured color preferences, keeping plain v7 backups readable by 3.5.0.
  output.settings=output.settings.filter(p=>!['color35','colorBank35','perfect37'].includes(p.name)||p.value||p.deletedAt);
  return output
@@ -2906,25 +3021,44 @@ async function backupPack(light){
  }
  return pack
 }
+function passStrength65(p){
+ p=String(p||'');
+ const common=/^(12345678|123456789|password|qwerty|11111111|00000000|abcd1234|88888888|66666666|123123123|a1234567|woaini|iloveyou)/i.test(p)||/^(.)\1+$/.test(p);
+ let score=0;
+ if(p.length>=8)score++;if(p.length>=12)score++;if(p.length>=16)score++;
+ const kinds=[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(r=>r.test(p)).length;
+ if(kinds>=2)score++;if(kinds>=3)score++;
+ if(/(.)\1\1/.test(p)||/(012|123|234|345|456|567|678|789|abc|bcd|cde|qwe|wer|asd)/i.test(p))score--;
+ if(common)score=0;
+ score=Math.max(0,Math.min(4,score));
+ const label=['太弱','弱','中','强','很强'][score];
+ const tip=common?'这是常见弱口令，换一个只有你知道的长句':p.length<12?'建议 12 位以上，可用一句只有你懂的话（如拼音长句+数字）':kinds<3?'再混入大小写/数字/符号会更稳':'强度不错，记牢它：忘记无法找回';
+ return {score,label,tip,common};
+}
 function textChoice(){
- showDialog('导出日记',`<div class="jbox"><p>此文件包含可直接阅读的日记、心情和周回顾，任何拿到文件的人都能查看。照片请用完整备份。</p>${JB('jmd','确认导出 Markdown 明文')}${JB('jtxt','确认导出 TXT 明文')}</div>`);
- for(const md of [true,false])$('[data-do="'+(md?'jmd':'jtxt')+'"]').onclick=()=>{
+ showDialog('导出日记',`<div class="jbox"><p>⚠️ 明文导出：此文件包含可直接阅读的日记、心情和周回顾，任何拿到文件的人都能查看。照片请用完整备份（默认加密）。</p>${JB('jmd','确认导出 Markdown 明文')}${JB('jtxt','确认导出 TXT 明文')}</div>`);
+ for(const md of [true,false])$('[data-do="'+(md?'jmd':'jtxt')+'"]').onclick=async()=>{
+  if(window.askConfirm39&&!await askConfirm39('再次确认明文导出','日记将以未加密明文写入文件，转发/云盘同步后他人可直接阅读。确定继续？','确定明文导出'))return;
   const text=jRecords().map(j=>(md?'## ':'')+j.date+'\n\n'+asText(j)).join('\n\n');
   endDialogs36();download(md?text:text.replace(/^#{1,6} /gm,'').replace(/\*\*([^*]+)\*\*/g,'$1').replace(/[*`]([^*`]+)[*`]/g,'$1'),'日序日记-'+today+(md?'.md':'.txt'),'text/plain;charset=utf-8')
  }
 }
 function exportChoice(){
  const estimate=new Blob([json(db),json(customization)]).size+data.media.reduce((s,m)=>s+Number(m.size||0),0);
- showDialog('导出备份',`<form class="jbox" id="jexport"><p>完整数据约 ${(estimate/1048576).toFixed(2)} MB · ${data.media.length} 张日记照片。加密后体积约增加三分之一。</p>
+ showDialog('导出备份',`<form class="jbox" id="jexport"><p>完整数据约 ${(estimate/1048576).toFixed(2)} MB · ${data.media.length} 张日记照片。<b>默认加密导出（推荐）</b>，加密后体积约增加三分之一。</p>
  <label><input type="checkbox" id="light"> 轻量备份，省略图片、个性化素材和插件</label>
- <label><input type="checkbox" id="plain"> 改用明文 JSON</label>
- <div id="secure"><input type="password" autocomplete="new-password" id="jpass" placeholder="备份口令（至少 8 个字符）"><input type="password" autocomplete="new-password" id="jconfirm" placeholder="再输入一次"><p>口令不可找回，和日记 PIN 无关。为兼容离线双端，采用 WebCrypto 的 PBKDF2-SHA256（60 万次）和 AES-256-GCM，未使用 Argon2id。</p></div>
+ <label><input type="checkbox" id="plain"> 改用明文 JSON（不推荐）</label>
+ <div id="secure"><input type="password" autocomplete="new-password" id="jpass" placeholder="备份口令（至少 8 个字符，建议 12 位以上）"><input type="password" autocomplete="new-password" id="jconfirm" placeholder="再输入一次"><p id="jstrength" aria-live="polite">口令强度：—（输入后显示；建议 12 位以上长句）</p><p>口令不可找回，和日记 PIN 无关。为兼容离线双端，采用 WebCrypto 的 PBKDF2-SHA256（60 万次）和 AES-256-GCM，未使用 Argon2id。备份不含 AI 密钥。</p></div>
  <p role="alert" id="jerror"></p><button class="primary">导出备份</button></form>`);
- $('#plain').onchange=()=>{$('#secure').hidden=$('#plain').checked;$('#jerror').textContent=$('#plain').checked?'警告：明文文件含私人日记，任何拿到它的人都能阅读。':''};
+ $('#jpass').oninput=e=>{const st=passStrength65(e.target.value);
+  $('#jstrength').textContent=e.target.value?('口令强度：'+'●'.repeat(st.score)+'○'.repeat(4-st.score)+' '+st.label+'。'+st.tip):'口令强度：—（输入后显示；建议 12 位以上长句）'};
+ $('#plain').onchange=()=>{$('#secure').hidden=$('#plain').checked;$('#jerror').textContent=$('#plain').checked?'⚠️ 警告：明文文件含私人日记与全部任务，任何拿到它的人都能直接阅读，云盘/聊天转发后更难收回。默认加密更安全。':''};
  $('#jexport').onsubmit=async e=>{
   e.preventDefault();const f=e.target,plain=$('#plain').checked,p=$('#jpass').value,err=$('#jerror');
   if(!plain&&(p.length<8||p!==$('#jconfirm').value)){err.textContent='请确认口令相同且至少 8 个字符';return}
-  if(plain&&!await askConfirm39('明文导出','确定将清单和日记作为未加密的明文导出？','明文导出'))return;
+  if(!plain&&passStrength65(p).common){err.textContent='这个口令太常见了（'+passStrength65(p).label+'），请换一个只有你知道的长句再导出';return}
+  if(plain&&!await askConfirm39('明文导出警告（1/2）','确定将清单和日记作为未加密的明文导出？文件被任何人拿到都能直接阅读。','我知道，继续'))return;
+  if(plain&&!await askConfirm39('再次确认（2/2）','明文备份没有口令保护，转发、云盘同步、旧设备残留都可能泄露日记。确定不用默认加密？','确定明文导出'))return;
   f.querySelector('button').disabled=true;err.textContent='正在准备备份…';
   try{
    if(!$('#light').checked&&estimate>100*1024*1024)throw Error();
@@ -3589,6 +3723,8 @@ function nativeAiFetch(url,method,headers,body){
  });
 }
 async function talkAPI(session,body){
+ const aiHost65=hostOf65(endpoint(session.url));
+ await aiHostGate65(aiHost65,!!body);
  const url=endpoint(session.url)+(body?'/chat/completions':'/models');
  const headers={};
  if(body)headers['Content-Type']='application/json';
@@ -3615,6 +3751,7 @@ async function talkAPI(session,body){
  if(status<200||status>=300)throw Error(aiHumanError(status,text));
  let raw;try{raw=JSON.parse(text)}catch{throw Error('服务商返回的不是有效数据，请确认地址是 OpenAI 兼容接口')}
  if(!body){
+  aiMarkVerified65(aiHost65);
   const list=(raw.data||[]).map(x=>String(x.id)).slice(0,100);
   if(!list.length)throw Error('连上了，但服务商没返回模型列表，请手填模型名（如 deepseek-chat）');
   return list;
@@ -3660,7 +3797,7 @@ function aiPanel(start='chat'){
  $('#aireset').onclick=()=>{aiSession={url:'',secret:'',model:'',memory:'',history:[]};aiPanel()};
  let aiLastHost='';try{aiLastHost=new URL($('#aiurl').value).hostname}catch{}
  $('#aiurl').oninput=()=>{let h='';try{h=new URL($('#aiurl').value).hostname}catch{}
-  if(h&&aiLastHost&&h!==aiLastHost&&$('#aipass').value){$('#aipass').value='';out.textContent='地址域名已更换，为防密钥误发已清空密钥，请重新填写'}
+  if(h&&aiLastHost&&h!==aiLastHost&&$('#aipass').value){$('#aipass').value='';out.textContent='地址域名已更换，为防密钥误发已清空密钥，请重新填写并测试连接复验'}
   if(h)aiLastHost=h};
  $('#aip').oninput=()=>{ops.innerHTML='';out.textContent=''};
  $('#aitest').onclick=async()=>{
@@ -5445,7 +5582,7 @@ const groups36=[
 ];
 function prefPage(){
  const detail={theme35:readKit35().name,ppal:profile().name,xsystem:'提醒与快捷键',export:'保存到本机',dark:preference('dark')==='1'?'已开启':'已关闭'};
- return `<div class="heading35"><div><h1>设置</h1></div><small>日序 3.6.14 · 30614</small></div>
+ return `<div class="heading35"><div><h1>设置</h1></div><small>日序 3.6.15 · 30615</small></div>
  <div class="prefGrid35">${groups36.map(([title,items],group)=>`<section class="settings36"><h3>${title}</h3><div>${items.filter(k=>k!=='clear-demo'||data.tasks.some(t=>t.sample)).map(k=>{
   const [name,glyph]=directory36[k];
   return `<button type="button" data-do="${k}" class="prefButton36"><i>${ic(glyph,group===0?22:18)}</i><span>${E(name)}</span>${detail[k]?'<small>'+E(detail[k])+'</small>':''}${ic('right',16)}</button>`
@@ -6199,7 +6336,7 @@ function perm37(){
    '撤销：不选文件即不读取；已导入素材可在对应设置里移除。',B('import','合并备份','','zbtn')],
   ['本地存储','任务/日记/习惯/便签与设置保存在本机 IndexedDB + localStorage','状态：'+(storageOK?'正常':'异常，请先导出备份'),
    '撤销/清除：设置→导出备份后，可在浏览器站点数据或应用存储里清除；清除前务必先备份。',B('export','导出备份','','zbtn')],
-  ['AI 接口（BYOK）','仅在你手动确认发送时，把预览内容发到你填写的服务商','密钥：'+(preference('ai37')?'已保存在本机（不进备份）':'未保存')+'；默认全部关闭',
+  ['AI 接口（BYOK）','仅在你手动确认发送时，把预览内容发到你填写的服务商','密钥：'+(()=>{try{const m=JSON.parse(preference('ai37','{}'));return m.secret||m.vault?('已保存（'+(m.vault==='keystore'?'安卓系统密钥库':m.vault==='dpapi'?'Windows DPAPI':m.plain?'⚠️ 网页明文':'本机')+'，不进备份）'):'未保存'}catch{return '未保存'}})()+'；默认全部关闭',
    '撤销：在 AI 页点「清除本机密钥与会话」；不点发送就不会联网。',B('pai','AI 接口与授权','','zbtn')],
   ['WebDAV','仅在你手动操作时上传/下载加密快照','默认不连接',
    '撤销：不操作即不连接；地址与口令只存本机会话/本地，不进备份。',B('xdav','WebDAV 加密快照','','zbtn')],
@@ -6243,6 +6380,7 @@ aiPanel=function(start){
    ${AI_PRESETS37.map((p,i)=>`<option value="${i}">${p[0]} · ${p[3]}</option>`).join('')}</select>
   <p class="zkbd">免费路线：本机 Ollama 完全免费离线；智谱 GLM-4-Flash、硅基流动部分模型有免费额度（以各家官网为准）。日序本身不收费、不内置密钥。</p>
   <label><input type="checkbox" id="zAiRemember" ${saved.url?'checked':''}> 把地址/模型/密钥保存在本机（只存这台设备，不进备份、导出自动剥离）</label>
+  <p class="zkbd">${vaultNote65()}</p>
   <div class="zrow"><button type="button" class="zbtn" id="zAiClear">清除本机密钥与会话</button></div>
   <hr><b>陪伴记忆条目</b>
   <label><input type="checkbox" id="zAiMemOn" ${memOn?'checked':''}> 启用记忆（默认关；开启后条目会随你确认的请求一起发送）</label>
@@ -6254,6 +6392,7 @@ aiPanel=function(start){
   else remember('ai37','');
  };
  $('#zAiPreset').onchange=e=>{const p=AI_PRESETS37[+e.target.value];if(!p)return;
+  if(hostOf65($('#aiurl').value)&&hostOf65($('#aiurl').value)!==hostOf65(p[1])&&$('#aipass').value)$('#aipass').value='';
   $('#aiurl').value=p[1];$('#aimodel').value=p[2];persist();
   toast('已填入 '+p[0]+' 预设，填密钥后点测试')};
  for(const id of ['aiurl','aimodel','aipass']) $('#'+id).addEventListener('change',persist);
@@ -6420,7 +6559,7 @@ if(window.chrome?.webview)window.chrome.webview.addEventListener('message',e=>{
  const m=e.data;if(typeof m!=='string'||!m.startsWith('ai-result:'))return;
  try{const r=JSON.parse(m.slice(10));window.__aiFetchCb(r.id,r)}catch{}
 });
-window.__perfect37={build:30614,version:'日序 3.6.14',page37,cfg37,refresh37,noiseStop37,noiseStart37,noiseOn37:()=>!!noise37};
+window.__perfect37={build:30615,version:'日序 3.6.15',page37,cfg37,refresh37,noiseStop37,noiseStart37,noiseOn37:()=>!!noise37};
 })();
 </script>
 
@@ -8992,6 +9131,7 @@ function page54(){
   <datalist id="ai54models"></datalist>
   <button type="button" class="zbtn primary" id="ai54test">测试连接</button></div>
   <p class="zkbd" id="ai54msg">${ok?'密钥只保存在本机，不进备份、导出自动剥离。':'没密钥？智谱/硅基流动有免费额度，本机 Ollama 完全免费。填好点「测试连接」，成功后下方功能直接可用。'}</p>
+  <p class="zkbd">${vaultNote65()}</p>
   <div class="zrow"><label><input type="checkbox" id="ai54remember" ${s.url?'checked':''}> 保存在本机</label>
   <button type="button" class="zbtn" id="ai54clear">清除密钥与会话</button></div>
   <div class="zrow"><label><input type="checkbox" id="ai54careOn" ${care54().on?'checked':''}> 主动关怀（晨间推荐/倒计时临近/久未记录，不说教不打扰）</label>
@@ -9125,6 +9265,7 @@ function preview54(){
 function bind54(){
  document.querySelectorAll('[data-preset54]').forEach(b=>b.onclick=()=>{
   const p=PRESETS54[+b.dataset.preset54];
+  if(hostOf65($('#ai54url').value)&&hostOf65($('#ai54url').value)!==hostOf65(p[1])&&$('#ai54key').value){$('#ai54key').value='';$('#ai54msg').textContent='域名已更换，为防密钥误发已清空密钥，请重新填写并测试连接'}
   $('#ai54url').value=p[1];if(p[2])$('#ai54model').value=p[2];$('#ai54remember').checked=true;
   document.querySelectorAll('[data-preset54]').forEach(x=>x.classList.toggle('on',x===b));
   persist54();$('#ai54msg').textContent='已选 '+p[0]+'，填密钥后点「测试连接」'+(p[2]?'':'，模型名填本机已拉取的模型');
@@ -9133,7 +9274,7 @@ function bind54(){
  $('#ai54remember').onchange=persist54;
  $('#ai54show').onclick=e=>{const k=$('#ai54key');k.type=k.type==='password'?'text':'password';e.target.textContent=k.type==='password'?'显示':'隐藏'};
  $('#ai54url').oninput=()=>{let h='';try{h=new URL($('#ai54url').value).hostname}catch(e){}
-  if(h&&lastHost54&&h!==lastHost54&&$('#ai54key').value){$('#ai54key').value='';$('#ai54msg').textContent='域名已更换，为防密钥误发已清空密钥，请重新填写'}
+  if(h&&lastHost54&&h!==lastHost54&&$('#ai54key').value){$('#ai54key').value='';$('#ai54msg').textContent='域名已更换，为防密钥误发已清空密钥，请重新填写并测试连接复验'}
   if(h)lastHost54=h};
  $('#ai54clear').onclick=()=>{remember('ai37','');hist54=[];force54=true;render();toast('本机密钥与会话已清除')};
  $('#ai54test').onclick=async()=>{

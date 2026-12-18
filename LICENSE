@@ -20,6 +20,35 @@ commercial advantage or monetary compensation.
 任何商业用途，包括但不限于销售、收费服务、商业产品集成，或以获取
 商业利益、金钱报酬为主要目的的使用。
 
+Commercial licensing / 商用授权联系
+------------------------------------
+For a commercial licence, contact the author yun (yuwenlei9) through
+this repository's Issues (please put "Commercial licensing" in the
+title) or via the author's GitHub account. No commercial right is
+granted until a written agreement is reached; silence is not consent.
+
+如需商用授权，请通过本仓库 Issues 联系作者 yun (yuwenlei9)（标题请
+注明「商用授权」），或通过作者的 GitHub 账号联系。未达成书面协议前，
+不授予任何商业权利；未回复不视为同意。
+
+Name, icon and artwork are NOT licensed / 名称、图标与形象不授权
+----------------------------------------------------------------
+This license does not grant any right to use the project name
+"日序" / "Rixu", the app icons, the companion character "小序"
+(Xiaoxu) artwork, or any other trademark, trade dress or brand
+identity of the author, whether in original or modified form.
+Redistributed forks must use a different name and icon and must not
+imply endorsement by the author.
+
+本许可证不授予使用项目名称「日序」/「Rixu」、应用图标、陪伴形象
+「小序」 artwork 或作者其他商标、商业外观、品牌标识的任何权利
+（原样或修改后均同）。再分发的派生版本必须更换名称与图标，且不得
+暗示获得作者背书。
+
+Third-party components, if any, remain under their own licenses.
+Your own data, and content you generate with your own AI provider
+keys, are yours; the author claims no rights over them.
+
 License deed: https://creativecommons.org/licenses/by-nc/4.0/
 Legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
 
