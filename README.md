@@ -10,9 +10,17 @@
 
 ## 截图
 
-| 手机今日页 | 电脑今日页 | AI 助手 |
+| 手机今日页 | 清单四象限 | 习惯 |
 |---|---|---|
-| ![手机今日](screenshots/手机-61-紧凑今日.png) | ![电脑今日](screenshots/电脑-61-紧凑今日.png) | ![AI 入口](screenshots/手机-53-AI入口未接入.png) |
+| ![手机今日](screenshots/today.jpg) | ![清单](screenshots/list.jpg) | ![习惯](screenshots/habit.jpg) |
+
+| 设置 | AI 助手 | AI 余额与花费 |
+|---|---|---|
+| ![设置](screenshots/settings.jpg) | ![AI 助手](screenshots/ai-assistant.jpg) | ![AI 余额](screenshots/ai-balance.jpg) |
+
+| AI 功能 | 电脑今日页 |
+|---|---|
+| ![AI 功能](screenshots/ai-features.jpg) | ![电脑今日](screenshots/desktop.png) |
 
 ## 功能一览
 
@@ -69,10 +77,10 @@
 ## 安装
 
 ### Android
-下载 Release 里的 `Rixu-3.6.14.apk`，传到手机点开安装；覆盖升级直接装新版，数据保留。提示未知来源时允许本次安装即可。包名 `app.rixu.plan.exp`，自签名，未上架应用商店。
+下载 Release 里的 `Rixu-3.6.14.apk`，传到手机点开安装；覆盖升级直接装新版，数据保留。提示未知来源时允许本次安装即可。包名 `app.rixu.plan.exp`，自签名，未上架应用商店。**安装包未做商业代码签名，安装时出现未知来源 / 安全提示属正常现象**；请只从本仓库 Release 下载，并自行核对来源。
 
 ### Windows
-下载 Release 里的 `日序安装包.exe`，双击按中文向导安装（当前用户目录，无需管理员），自动建桌面与开始菜单快捷方式，带卸载程序。覆盖升级保数据。安装包未签名，SmartScreen 拦截时选「更多信息 → 仍要运行」。需要 Edge WebView2 Runtime。
+下载 Release 里的 `日序安装包.exe`，双击按中文向导安装（当前用户目录，无需管理员），自动建桌面与开始菜单快捷方式，带卸载程序。覆盖升级保数据。**安装包未签名，Windows SmartScreen 出现安全提示属正常现象**；确认文件来自本仓库 Release 后，选「更多信息 → 仍要运行」。需要 Edge WebView2 Runtime。
 
 ### 网页 / 单文件
 `src/index.html` 是唯一源文件，单文件离线可用，浏览器直接打开即可（数据按浏览器存储隔离；换版本前先导出备份）。
@@ -115,11 +123,11 @@
 - 插件不支持脚本（安全边界）。
 - 节假日调休内置 2026–2027 数据，其他年份只显示传统节日与节气。
 - Windows 提醒需程序运行 / 托盘；Android 提醒受系统省电策略影响，可在设置里做保活自检。
-- 安装包未做商业代码签名。
+- 安装包未做商业代码签名（Android 自签名、Windows 未签名），安装时出现未知来源 / SmartScreen 安全提示属正常现象；请只从本仓库 Release 下载。
 
 ## 许可证
 
-本项目以 [MIT License](LICENSE) 开源。欢迎提 Issue 反馈。
+本项目采用 [CC BY-NC 4.0](LICENSE)（署名—非商业性使用）许可证。允许个人及非商业用途使用、修改和分享（须署名）；**未经作者 yun 事前书面同意，禁止任何商业使用**，包括销售、收费服务或商业产品集成。欢迎提 Issue 反馈。
 
 ## 致谢
 

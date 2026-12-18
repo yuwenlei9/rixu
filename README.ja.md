@@ -8,6 +8,20 @@
 
 現在のバージョン：**3.6.14**（build 30614、データ schema v7）
 
+## スクリーンショット
+
+| Today | List | Habits |
+|---|---|---|
+| ![Today](screenshots/today.jpg) | ![List](screenshots/list.jpg) | ![Habits](screenshots/habit.jpg) |
+
+| Settings | AI assistant | AI balance |
+|---|---|---|
+| ![Settings](screenshots/settings.jpg) | ![AI assistant](screenshots/ai-assistant.jpg) | ![AI balance](screenshots/ai-balance.jpg) |
+
+| AI features | Desktop |
+|---|---|
+| ![AI features](screenshots/ai-features.jpg) | ![Desktop](screenshots/desktop.png) |
+
 ## 主な機能
 
 - **今日とタスク**：カウントダウンの大数字を最上部に、旧暦バー、二つの最重要タスク、ツール棚、コンパクトなタスクリスト。自然言語の時間解析で素早く記録。リスト／タイムライン／カンバン／本物の2×2四象限／プロジェクトの5ビュー。
@@ -22,8 +36,8 @@
 
 ## インストール
 
-- **Android**：Releasesから `Rixu-*.apk` をダウンロードしてインストール（必要なら不明なソースを許可）。上書きアップグレードでデータ保持。
-- **Windows**：ReleasesのNSISインストーラ（ユーザー単位インストール、ショートカット、アンインストーラ付き。未署名のためSmartScreenでは「実行」を選択）。
+- **Android**：Releasesから `Rixu-*.apk` をダウンロードしてインストール。APKは自己署名で商用コード署名がないため、「不明なソース」などのセキュリティ警告が表示されるのは正常です。本リポジトリのReleasesから取得したファイルのみ許可してください。上書きアップグレードでデータ保持。
+- **Windows**：ReleasesのNSISインストーラ（ユーザー単位インストール、ショートカット、アンインストーラ付き）。インストーラは未署名のため、Windows SmartScreenのセキュリティ警告が表示されるのは正常です。本リポジトリのReleasesから取得したことを確認してから「詳細情報 → 実行」を選択してください。
 - **Webで試す**：`src/index.html` をブラウザで開くだけ。アプリ全体が単一HTMLファイルです。
 
 ## ビルド
@@ -36,4 +50,4 @@ macOS／Linux／iOS／HarmonyOS版、PWAオフライン対応、プラグイン�
 
 ## ライセンス
 
-[MIT](LICENSE) © 2026 yun (yuwenlei9)
+[CC BY-NC 4.0](LICENSE) © 2026 yun (yuwenlei9)。個人利用その他の非商用目的での使用・改変・共有は、出典表示を条件に許可されます。**作者の事前の書面による同意なく、販売、有料サービス、商用製品への組み込みなど、いかなる商用利用も禁止します。**

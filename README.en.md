@@ -8,6 +8,20 @@ Rixu combines tasks, countdowns, habits, diary, notes, calendar, Pomodoro timer 
 
 Current version: **3.6.14** (build 30614, data schema v7)
 
+## Screenshots
+
+| Today | List | Habits |
+|---|---|---|
+| ![Today](screenshots/today.jpg) | ![List](screenshots/list.jpg) | ![Habits](screenshots/habit.jpg) |
+
+| Settings | AI assistant | AI balance |
+|---|---|---|
+| ![Settings](screenshots/settings.jpg) | ![AI assistant](screenshots/ai-assistant.jpg) | ![AI balance](screenshots/ai-balance.jpg) |
+
+| AI features | Desktop |
+|---|---|
+| ![AI features](screenshots/ai-features.jpg) | ![Desktop](screenshots/desktop.png) |
+
 ## Features
 
 - **Today & tasks**: countdown hero on top, lunar strip, dual top tasks, tool shelf, compact task list. Quick capture with natural-language time parsing; list / timeline / kanban / true 2×2 quadrant / project views.
@@ -22,8 +36,8 @@ Current version: **3.6.14** (build 30614, data schema v7)
 
 ## Install
 
-- **Android**: download `Rixu-*.apk` from Releases and install (allow unknown sources if prompted). Overlay upgrades keep your data.
-- **Windows**: download the NSIS installer from Releases (per-user install, shortcuts, uninstaller; unsigned, choose "Run anyway" in SmartScreen if shown).
+- **Android**: download `Rixu-*.apk` from Releases and install. The APK is self-signed and has no commercial code-signing certificate, so an "unknown source" / security prompt is normal; allow installation only for files downloaded from this repository's Releases. Overlay upgrades keep your data.
+- **Windows**: download the NSIS installer from Releases (per-user install, shortcuts, uninstaller). The installer is unsigned, so a Windows SmartScreen security prompt is normal; after confirming the file came from this repository's Releases, choose "More info → Run anyway".
 - **Web / try it**: open `src/index.html` in a browser — the whole app is a single HTML file.
 
 ## Build
@@ -36,4 +50,4 @@ macOS / Linux / iOS / HarmonyOS builds, PWA offline support, plugin script sandb
 
 ## License
 
-[MIT](LICENSE) © 2026 yun (yuwenlei9)
+[CC BY-NC 4.0](LICENSE) © 2026 yun (yuwenlei9). Personal and other non-commercial use, modification, and sharing are permitted with attribution. **Commercial use is prohibited without the author's prior written permission**, including selling the software, offering it as a paid service, or incorporating it into a commercial product.
