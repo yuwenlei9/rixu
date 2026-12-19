@@ -292,6 +292,11 @@ public class MainActivity extends Activity {
                     return String.valueOf(CalendarSync.sync(this, payload));
                 case "rixu.calread":
                     return CalendarSync.read(this);
+                case "rixu.calexport":
+                    return CalendarSync.readExport(this);
+                case "rixu.autostart":
+                    openAutostartSettings();
+                    return "";
                 case "rixu.alarmstop":
                     AlarmService.stopRinging(this);
                     return "ok";
@@ -745,6 +750,28 @@ public class MainActivity extends Activity {
             try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.parse("package:" + getPackageName()))); } catch (Exception ignored) {}
         }
+    }
+    // ColorOS 等国产系统自启动管理（被杀后闹钟/开机恢复的前提），找不到入口退应用详情
+    private void openAutostartSettings() {
+        String[][] tries = {
+            {"com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"},
+            {"com.oplus.safecenter", "com.oplus.safecenter.permission.startup.StartupAppListActivity"},
+            {"com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"},
+            {"com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"},
+            {"com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"},
+        };
+        for (String[] t : tries) {
+            try {
+                Intent i = new Intent();
+                i.setComponent(new ComponentName(t[0], t[1]));
+                startActivity(i);
+                return;
+            } catch (Exception ignored) {}
+        }
+        try {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:" + getPackageName())));
+        } catch (Exception ignored) {}
     }
     private void openBatterySettings() {
         try {

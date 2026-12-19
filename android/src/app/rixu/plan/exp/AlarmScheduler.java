@@ -52,11 +52,28 @@ public final class AlarmScheduler {
         AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return "none";
         PendingIntent pi = operationIntent(ctx, slot, open, title);
+        // 3.6.16 双登记：闹钟时钟级 + 精确闹钟备份（不同 PendingIntent，任一被系统清理另一个仍响；
+        // AlarmService 按 slot 做 2 分钟去重，不会响两次）
+        boolean clock = false, exact = false;
         try {
             am.setAlarmClock(new AlarmManager.AlarmClockInfo(epoch, showIntent(ctx, slot, open)), pi);
-            return "alarmclock";
+            clock = true;
         } catch (Exception ignored) {
         }
+        try {
+            if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) {
+                Intent bi = new Intent(ctx, AlarmReceiver.class);
+                bi.putExtra("slot", slot);
+                bi.putExtra("open", open == null ? "" : open);
+                bi.putExtra("title", title == null ? "" : title);
+                PendingIntent backup = PendingIntent.getBroadcast(ctx, 6000 + slot, bi,
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, epoch, backup);
+                exact = true;
+            }
+        } catch (Exception ignored) {
+        }
+        if (clock || exact) return clock && exact ? "alarmclock+exact" : clock ? "alarmclock" : "exact";
         try {
             if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) {
                 am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, epoch, pi);
@@ -77,6 +94,12 @@ public final class AlarmScheduler {
         PendingIntent pi = operationIntent(ctx, slot, "", "");
         if (am != null) am.cancel(pi);
         pi.cancel();
+        try {
+            Intent bi = new Intent(ctx, AlarmReceiver.class);
+            PendingIntent backup = PendingIntent.getBroadcast(ctx, 6000 + slot, bi,
+                    PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
+            if (backup != null) { if (am != null) am.cancel(backup); backup.cancel(); }
+        } catch (Exception ignored) {}
         prefs(ctx).edit().remove("alarm_" + slot).apply();
     }
 

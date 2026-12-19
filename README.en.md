@@ -19,7 +19,7 @@
 
 Rixu combines tasks, countdowns, habits, diary, notes, calendar, Pomodoro timer and an AI assistant in one app, with layouts tailored for phone and desktop. Three design principles: **efficient** (capture in one step), **simple & reliable** (works offline, your data stays yours), **fun** (themes, companion, layout and plugins are all customizable).
 
-Current version: **3.6.15** (build 30615, data schema v7)
+Current version: **3.6.16** (build 30616, data schema v7)
 
 ## Screenshots
 
@@ -78,7 +78,7 @@ Packages have no commercial code-signing (self-signed APK, unsigned Windows inst
 
 | File | SHA256 |
 |---|---|
-| `Rixu-3.6.15.apk` | `f2d86e4ec6458ad2d4f69542d007f70a107db662f4be06dbdf52c059bba3b669` |
+| `Rixu-3.6.16.apk` | `f8e61550cb61214a5a1099e81d125cd8b9267a4ccc83c4586ec288a540f929fc` |
 | `日序安装包.exe` (Windows installer) | `020c2d692d49d411d972d652268714f30421e33553055694984c62646b936e42` |
 
 ## Build

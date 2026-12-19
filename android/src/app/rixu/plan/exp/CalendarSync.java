@@ -127,11 +127,16 @@ public final class CalendarSync {
     }
 
     /** 读取未来 60 天其他日历事件（排除日序专用日历），JSON 数组字符串 */
-    public static String read(Context ctx) {
+    public static String read(Context ctx) { return readRange(ctx, 0, 60, 100); }
+
+    /** 导出用：过去 30 天到未来 365 天系统待办/事件（含地点备注），上限 500 */
+    public static String readExport(Context ctx) { return readRange(ctx, -30, 365, 500); }
+
+    private static String readRange(Context ctx, int fromDays, int toDays, int cap) {
         JSONArray out = new JSONArray();
         if (!hasPerm(ctx)) return out.toString();
-        long now = System.currentTimeMillis();
-        long until = now + 60L * 86400000;
+        long now = System.currentTimeMillis() + fromDays * 86400000L;
+        long until = System.currentTimeMillis() + toDays * 86400000L;
         long own = findCalendar(ctx);
         Uri.Builder b = CalendarContract.Instances.CONTENT_URI.buildUpon();
         ContentUris.appendId(b, now);
@@ -139,11 +144,12 @@ public final class CalendarSync {
         String[] proj = {CalendarContract.Instances.EVENT_ID, CalendarContract.Instances.TITLE,
                 CalendarContract.Instances.BEGIN, CalendarContract.Instances.END,
                 CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.CALENDAR_ID,
-                CalendarContract.Instances.CALENDAR_DISPLAY_NAME};
+                CalendarContract.Instances.CALENDAR_DISPLAY_NAME,
+                CalendarContract.Instances.EVENT_LOCATION, CalendarContract.Instances.DESCRIPTION};
         try (Cursor c = ctx.getContentResolver().query(b.build(), proj, null, null,
                 CalendarContract.Instances.BEGIN + " ASC")) {
             if (c != null) {
-                while (c.moveToNext() && out.length() < 100) {
+                while (c.moveToNext() && out.length() < cap) {
                     if (own > 0 && c.getLong(5) == own) continue;
                     JSONObject o = new JSONObject();
                     o.put("id", c.getLong(0));
@@ -152,6 +158,9 @@ public final class CalendarSync {
                     o.put("end", c.getLong(3));
                     o.put("allDay", c.getInt(4) == 1);
                     o.put("calendar", c.isNull(6) ? "" : c.getString(6));
+                    o.put("location", c.isNull(7) ? "" : c.getString(7));
+                    String desc = c.isNull(8) ? "" : c.getString(8);
+                    o.put("notes", desc.startsWith(MARK) ? "" : desc);
                     out.put(o);
                 }
             }

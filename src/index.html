@@ -1893,7 +1893,7 @@ function old_settings(){
   showDialog('设置',`<button class="radio-row" data-do="xhub">效率中心 · 提醒与容量 · 3.5.2</button><button class="radio-row" data-do="xhistory">本机恢复点 · 备份与还原</button><button class="radio-row" data-do="phome">陪伴与成长</button><button class="radio-row" data-do="pdesign">纸张、字体与分享水印</button><button class="radio-row" data-do="pwidget">本地插件</button><button class="radio-row" data-do="pai">AI 接口与授权</button><button class="radio-row" data-do="jprefs">日记提醒与 PIN 锁</button><button class="radio-row" data-do="jtext">导出日记 · Markdown / 纯文本</button><p class="message">${explain}</p><button class="radio-row" data-do="look">${ic("palette")}背景和横幅<span class="end">${ic("right",17)}</span></button><button class="radio-row" data-do="templates">${ic("layers")}计划模板<span class="end">${ic("right",17)}</span></button>${hosted?`<button class="radio-row" data-do="refresh">${ic('cloud')}立即同步<span class="end">${status}</span></button>`:''}
   <button class="radio-row" data-do="dark">深色模式 · ${preference('dark')==='1'?'开':'关'}</button>
 <button class="radio-row" data-do="notify">前台提醒 · ${android||window.chrome?.webview?'应用内':window.Notification?.permission||'仅页面'}</button>
-<button class="radio-row" data-do="ical">导出日历提醒 ICS</button><p class="muted">应用关闭或进入后台可能错过提醒。可将日历文件导入系统日历。JSON 不含密钥。</p>
+<button class="radio-row" data-do="ical">导出日历提醒 ICS</button><p class="muted">提醒走系统闹钟登记，退出应用也能响（强行停止/未开自启动除外）。JSON 不含密钥，导出可一并带上系统待办。</p>
 <button class="radio-row" data-do="readable">导出清单 TXT</button>
 <button class="radio-row" data-do="rollback">恢复导入前快照</button>
 <button class="radio-row" data-do="export">${ic('download')}导出备份<span class="end">${data.tasks.length} 项任务</span></button>
@@ -2002,7 +2002,7 @@ let view='list',wall='white',cover='lake',photoKind='wall',dragTask='',templateP
 const pictures={};
 function rawPreference65(name,dflt=''){if(name.startsWith('image.'))return artwork[name]||dflt;try{return localStorage.getItem(key+'.'+name)||dflt}catch{return dflt}}
 function rawRemember65(name,value){if(name.startsWith('image.')){artwork[name]=value;return true}try{localStorage.setItem(key+'.'+name,value);return true}catch{return false}}
-/* ===== 3.6.15 AI 密钥系统密钥库 =====
+/* ===== 3.6.16 AI 密钥系统密钥库 =====
    安卓：宿主 Android Keystore（AES-GCM 密钥不出 Keystore，密文存私有 prefs）；
    Windows：宿主 DPAPI（CurrentUser）加密文件，启动时经 document-created 脚本注入一次；
    网页版/无桥：只能明文存浏览器 localStorage，保存时明确警告。
@@ -2566,7 +2566,7 @@ function commit(assets={}){
  else if(!pendingWrites&&!failed)setStatus('本地保存')
 }
 function exportPack(){
- commit();const output=safe({version:7,schema:7,appVersion:'3.6.15',build:30615,exportedAt:new Date().toISOString(),...db})
+ commit();const output=safe({version:7,schema:7,appVersion:'3.6.16',build:30616,exportedAt:new Date().toISOString(),...db})
  // Skip unconfigured color preferences, keeping plain v7 backups readable by 3.5.0.
  output.settings=output.settings.filter(p=>!['color35','colorBank35','perfect37'].includes(p.name)||p.value||p.deletedAt);
  return output
@@ -2608,12 +2608,14 @@ function mergePreview(raw){
  const incomingCustom=raw.custom?validCustom(raw.custom):null;
  const note=incomingCustom?'<label class="opt"><input type="checkbox" id="useKit"> 同时替换个性化设置、素材与插件（插件默认停用）</label>':'';
  const extra=companionExtras35(safe(raw));
+ const sysEv66=Array.isArray(raw.systemEvents)?raw.systemEvents.filter(e=>e&&typeof e.title==='string'&&Number.isFinite(e.start)):[];
+ const sysOption=sysEv66.length?'<label class="opt"><input type="checkbox" id="sysToTask66" checked> 把备份里的 '+sysEv66.length+' 条系统待办转为任务（同名同日自动去重）</label>':'';
  const extraOption=Object.keys(extra).length?'<label class="opt"><input type="checkbox" id="keepExt35" '+(Object.keys(companionExtras35(db)).length?'':'checked')+'> 保留文件中的体验服专属配置，替换同类旧配置。仅随完整备份转存，本版不启用。</label>':'';
  if(incomingCustom)for(const w of incomingCustom.widgets)w.enabled=false;
  commit();const incoming=normalize(raw);preservePhotos(incoming,raw.light);pendingImport=combine(db,incoming);
  const {added,diff,out}=pendingImport;const baseState=json(db);
  const desc=t=>escapeHtml(t.deletedAt?'已删除 · '+(t.title||t.name||t.id):json({...t,value:t.value?.startsWith('data:')?'本地照片':t.value,updatedAt:undefined,deletedAt:undefined}));
- showDialog('合并备份',`<p>新增 ${added} 条，差异 ${diff.length} 条，默认采用文件中的 ${diff.filter(d=>d.take).length} 条。勾选表示采用右侧版本。</p>${note}${extraOption}<div class="conflicts">${diff.map(({g,old,x,take},i)=>`<label><input id="cf${i}" type="checkbox" ${take?'checked':''}><span>本机 · ${old.updatedAt}<br>${desc(old)}</span><span>文件 · ${x.updatedAt}<br>${desc(x)}</span></label>`).join('')}</div><div class="form-footer"><button data-do="close">取消</button><button class="primary" id="merge">备份并合并</button></div>`);
+ showDialog('合并备份',`<p>新增 ${added} 条，差异 ${diff.length} 条，默认采用文件中的 ${diff.filter(d=>d.take).length} 条。勾选表示采用右侧版本。</p>${note}${extraOption}${sysOption}<div class="conflicts">${diff.map(({g,old,x,take},i)=>`<label><input id="cf${i}" type="checkbox" ${take?'checked':''}><span>本机 · ${old.updatedAt}<br>${desc(old)}</span><span>文件 · ${x.updatedAt}<br>${desc(x)}</span></label>`).join('')}</div><div class="form-footer"><button data-do="close">取消</button><button class="primary" id="merge">备份并合并</button></div>`);
  $('#merge').onclick=()=>{
   try{
    diff.forEach(({g,i,old,x,take},j)=>{
@@ -2624,6 +2626,7 @@ function mergePreview(raw){
    });
    if(json(db)!==baseState)throw Error();
    if(extraOption&&$('#keepExt35').checked)Object.assign(out,extra);
+   if(sysOption&&$('#sysToTask66').checked&&typeof sysToTasks66==='function')sysToTasks66(out,sysEv66);
    const old=copy(db); install(out,old,assets,incomingCustom&&$('#useKit').checked?incomingCustom:null);endDialogs36();after35(()=>toast('已合并，可在设置中回滚',rollback))
   }catch{endDialogs36();toast('合并未完成，请检查存储空间和文件格式')}
  }
@@ -2663,7 +2666,7 @@ function download(text,name,type){if(!android&&window.chrome?.webview){window.ch
  if(android){window.prompt(name.endsWith('ics')?'rixu.calendar':name.endsWith('md')?'rixu.md':name.endsWith('txt')?'rixu.text':'rixu.export',text);return}
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([text],{type}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
-function calendarFile(){
+function calendarFile(){if(typeof exportIcs43==='function'){exportIcs43();return}
  const events=data.tasks.filter(t=>!t.done&&!t.waiting&&t.time&&t.remind!==false).map(t=>['BEGIN:VEVENT','UID:'+t.id+'@rixu.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+new Date(Date.parse(t.date+'T'+t.time+':00')).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','SUMMARY:'+t.title.replace(/[\\;,]/g,'\\$&').replace(/[\r\n]/g,' '),'BEGIN:VALARM','TRIGGER:'+(t.lead?'-PT'+t.lead+'M':'PT0S'),'ACTION:DISPLAY','DESCRIPTION:日序提醒','END:VALARM','END:VEVENT'].join('\r\n'));
  download(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rixu//Planner//CN',...events,'END:VCALENDAR',''].join('\r\n'),'日序.ics','text/calendar')
 }
@@ -2691,7 +2694,7 @@ function phaseAction(a,id){
  }else if(a==='rollback'&&locked())gate(settings);else if(a==='rollback')confirmDialog('恢复导入前快照？','将还原到最近一次导入前的状态。','恢复',()=>{try{rollback();toast('已恢复')}catch{toast('快照不可用')}})
  else if(a==='notify'){if(android||window.chrome?.webview){endDialogs36();toast('应用运行时提醒，后台请用日历')}else if(window.Notification)window.Notification.requestPermission().then(()=>settings());else{endDialogs36();toast('当前环境只支持页内提醒，可导出日历')}}
  else if(a==='ical')calendarFile();
- else if(a==='readable')download(data.tasks.map(t=>[t.date,t.time,t.done?'☑':'☐',t.title,listById(t.list)?.name||'',t.notes,...(t.steps||[]).map(s=>(s.done?'☑':'☐')+s.title)].join(' ')).join('\n'),'日序.txt','text/plain');
+ else if(a==='readable')download((typeof readable66==='function'?readable66():data.tasks.map(t=>[t.date,t.time,t.done?'☑':'☐',t.title,listById(t.list)?.name||'',t.notes,...(t.steps||[]).map(s=>(s.done?'☑':'☐')+s.title)].join(' ')).join('\n')),'日序.txt','text/plain');
  else if(/^alarm[0-3]$/.test(a)){t.ack=t.notified;if(a!=='alarm3')t.snooze=[Date.now()+3600000,Date.parse(today+'T20:00'),Date.parse(shift(today,1)+'T09:00')][+a.slice(-1)];save();checkAlarm()}
  else return false;
  return true
@@ -3006,8 +3009,9 @@ async function unseal(pack,p){
  const a=await crypto.subtle.decrypt({name:'AES-GCM',iv},await makeKey(p,salt),bytes(pack.payload));
  return JSON.parse(new TextDecoder().decode(a))
 }
-async function backupPack(light){
+async function backupPack(light,includeSys){
  const pack=exportPack();
+ if(includeSys!==false&&typeof sysEvents66==='function'){const ev=sysEvents66();if(ev.length){pack.systemEvents=ev;pack.systemEventsNote='系统日历待办/事件（导出时一并带上，导入时可转为任务）'}}
  if(light){
   delete pack.expCustom2;delete pack.expPomo2;delete pack.expPal4;
   pack.media=[];for(const j of [...pack.diary,...pack.moods])j.photos=[];
@@ -3047,6 +3051,7 @@ function exportChoice(){
  const estimate=new Blob([json(db),json(customization)]).size+data.media.reduce((s,m)=>s+Number(m.size||0),0);
  showDialog('导出备份',`<form class="jbox" id="jexport"><p>完整数据约 ${(estimate/1048576).toFixed(2)} MB · ${data.media.length} 张日记照片。<b>默认加密导出（推荐）</b>，加密后体积约增加三分之一。</p>
  <label><input type="checkbox" id="light"> 轻量备份，省略图片、个性化素材和插件</label>
+ <label><input type="checkbox" id="sys66" checked> 同时导出系统待办（系统日历事件，安卓需日历权限）</label>
  <label><input type="checkbox" id="plain"> 改用明文 JSON（不推荐）</label>
  <div id="secure"><input type="password" autocomplete="new-password" id="jpass" placeholder="备份口令（至少 8 个字符，建议 12 位以上）"><input type="password" autocomplete="new-password" id="jconfirm" placeholder="再输入一次"><p id="jstrength" aria-live="polite">口令强度：—（输入后显示；建议 12 位以上长句）</p><p>口令不可找回，和日记 PIN 无关。为兼容离线双端，采用 WebCrypto 的 PBKDF2-SHA256（60 万次）和 AES-256-GCM，未使用 Argon2id。备份不含 AI 密钥。</p></div>
  <p role="alert" id="jerror"></p><button class="primary">导出备份</button></form>`);
@@ -3062,7 +3067,8 @@ function exportChoice(){
   f.querySelector('button').disabled=true;err.textContent='正在准备备份…';
   try{
    if(!$('#light').checked&&estimate>100*1024*1024)throw Error();
-   let text=json(await backupPack($('#light').checked));if(!plain)text=json(await seal(text,p));
+   const wantSys=$('#sys66')?.checked;if(wantSys&&typeof android!=='undefined'&&android&&typeof calStatus43==='function'&&!calStatus43()?.perm){window.prompt('rixu.calperm','');err.textContent='已请求日历权限：允许后再次点导出，系统待办会一并导出（不允许也可取消勾选后导出）';f.querySelector('button').disabled=false;return}
+   let text=json(await backupPack($('#light').checked,wantSys));if(!plain)text=json(await seal(text,p));
    if(!modal.open||!f.isConnected||locked())return;
    endDialogs36();download(text,'日序-'+today+(plain?'-明文':'-加密')+'.json','application/json')
   }catch{err.textContent='导出失败。请检查加密支持、照片和存储空间，或选择轻量备份。完整备份上限 100 MB。';f.querySelector('button').disabled=false}
@@ -4240,7 +4246,7 @@ function refreshReminderState(){
 }
 function nativeSettings(){
  const hostedWin=!!nativeHost()&&!android;
- showDialog('系统提醒与快捷录入',`<div class="pbox">${notifyFields35()}${android?`<p>在系统桌面添加「日序」小部件，或从其他应用分享纯文本到日序。分享内容只进便签。</p><p>开启后会将未来最多 48 个任务提醒交给系统。普通闹钟可能延迟。重启手机后请打开日序重新登记。</p><strong id="reminderState" role="status">${E(reminderStatus())}</strong>${B('xnotify',preference('alarms')!=='0'?'关闭系统提醒':'开启系统提醒','','primary')}${B('xrecheck','重新检查通知与登记')}<small>通知会在锁屏显示任务标题。震动和声音由系统通知渠道控制。仍可使用下方日历文件。</small>`:hostedWin?`<p>任务栏托盘双击可恢复日序，右键选择快捷记录、捕获剪贴板、常驻托盘、开机启动或退出。所有开关都在本机生效。</p>
+ showDialog('系统提醒与快捷录入',`<div class="pbox">${notifyFields35()}${android?`<p>在系统桌面添加「日序」小部件，或从其他应用分享纯文本到日序。分享内容只进便签。</p><p>开启后会将未来最多 64 个提醒（任务优先）交给系统。普通闹钟可能延迟。重启手机/应用更新后会自动恢复登记；若在系统里强行停止过日序，需重新打开一次。</p><strong id="reminderState" role="status">${E(reminderStatus())}</strong>${B('xnotify',preference('alarms')!=='0'?'关闭系统提醒':'开启系统提醒','','primary')}${B('xrecheck','重新检查通知与登记')}<small>通知会在锁屏显示任务标题。震动和声音由系统通知渠道控制。仍可使用下方日历文件。</small>`:hostedWin?`<p>任务栏托盘双击可恢复日序，右键选择快捷记录、捕获剪贴板、常驻托盘、开机启动或退出。所有开关都在本机生效。</p>
  <p>启用全局快捷键后按 Ctrl + Alt + 空格可以随时打开小窗。仅在电脑程序运行时有效。小窗回车存到便签。</p>${B('xmini','打开快捷小窗')}${B('xtray','显示托盘菜单')}`:'<p>离线备用页不提供系统托盘和全局快捷键。请打开日序.exe 使用。</p>'}
  <small>电脑按 J / K 移动、空格勾选、E 编辑、N 新建、/ 快速输入、Ctrl K 搜索。应用关闭或系统限制时可能错过提醒。</small>${B('ical','导出日历提醒 ICS')}</div>`)
 }
@@ -4261,7 +4267,7 @@ function speakToday(){
 let lastPlan='',nativeReady=false;
 const slotPlans=[];
 function taskReminders35(){
- return data.tasks.filter(t=>!t.done&&!t.sample&&!waiting(t)&&t.time&&t.remind!==false&&!silent35(dueAt(t))&&dueAt(t)>Date.now()).sort((a,b)=>dueAt(a)-dueAt(b)).slice(0,48).map(t=>({id:t.id,time:dueAt(t),title:privateTitle35(t.title)}))
+ return data.tasks.filter(t=>!t.done&&!t.sample&&!waiting(t)&&t.time&&t.remind!==false&&Date.parse(t.date+'T'+t.time+':00')>Date.now()).map(t=>{let at=dueAt(t);if(at<=Date.now())at=Math.min(Date.now()+60000,Date.parse(t.date+'T'+t.time+':00'));return{id:t.id,time:at,title:privateTitle35(t.title)}}).filter(x=>!silent35(x.time)).sort((a,b)=>a.time-b.time).slice(0,64)
 }
 function nativeSync(){
  if(!flowReady||!db||failed)return;
@@ -4271,7 +4277,7 @@ function nativeSync(){
   const signature=json(next);
   if(signature!==lastPlan){
    const old=Number(preference('scheduled','0'));let ok=true;
-   const total=Math.min(48,Math.max(next.length,old));
+   const total=Math.min(64,Math.max(next.length,old));
    if(total>old)remember('scheduled',String(total));
    for(let i=0;i<total;i++){
     const x=next[i],payload=i+'|'+(x?x.time:0)+'|'+(x?'open:'+(x.count?'c':x.habit?'h':'t')+':'+x.id:'')+'|'+(x?x.title:'');
@@ -5582,7 +5588,7 @@ const groups36=[
 ];
 function prefPage(){
  const detail={theme35:readKit35().name,ppal:profile().name,xsystem:'提醒与快捷键',export:'保存到本机',dark:preference('dark')==='1'?'已开启':'已关闭'};
- return `<div class="heading35"><div><h1>设置</h1></div><small>日序 3.6.15 · 30615</small></div>
+ return `<div class="heading35"><div><h1>设置</h1></div><small>日序 3.6.16 · 30616</small></div>
  <div class="prefGrid35">${groups36.map(([title,items],group)=>`<section class="settings36"><h3>${title}</h3><div>${items.filter(k=>k!=='clear-demo'||data.tasks.some(t=>t.sample)).map(k=>{
   const [name,glyph]=directory36[k];
   return `<button type="button" data-do="${k}" class="prefButton36"><i>${ic(glyph,group===0?22:18)}</i><span>${E(name)}</span>${detail[k]?'<small>'+E(detail[k])+'</small>':''}${ic('right',16)}</button>`
@@ -6559,7 +6565,7 @@ if(window.chrome?.webview)window.chrome.webview.addEventListener('message',e=>{
  const m=e.data;if(typeof m!=='string'||!m.startsWith('ai-result:'))return;
  try{const r=JSON.parse(m.slice(10));window.__aiFetchCb(r.id,r)}catch{}
 });
-window.__perfect37={build:30615,version:'日序 3.6.15',page37,cfg37,refresh37,noiseStop37,noiseStart37,noiseOn37:()=>!!noise37};
+window.__perfect37={build:30616,version:'日序 3.6.16',page37,cfg37,refresh37,noiseStop37,noiseStart37,noiseOn37:()=>!!noise37};
 })();
 </script>
 
@@ -6813,6 +6819,7 @@ actions35=function(a,id,btn){
  if(a==='xalarmDiag43'){const el=document.querySelector('#alarmState40');if(el)el.textContent=alarmState40();toast('诊断已刷新');return true}
  if(a==='xalarmExact40'){window.prompt('rixu.exactalarm','');setTimeout(()=>{if(typeof refreshReminderState==='function')refreshReminderState();const el=document.querySelector('#alarmState40');if(el)el.textContent=alarmState40()},600);return true}
  if(a==='xalarmBattery40'){window.prompt('rixu.battery','');return true}
+ if(a==='xalarmAutostart66'){window.prompt('rixu.autostart','');toast('在自启动管理里允许日序自启动，退出/重启后提醒才稳');return true}
  if(a==='xalarmFull40'){
    const on=preference('alarmFull40')!=='0';
    remember('alarmFull40',on?'0':'1');
@@ -6871,8 +6878,9 @@ nativeSettings=function(){
   +'<button type="button" class="zbtn" data-do="c45vibrate">'+(preference('alarmVibrate45')!=='0'?'📳 振动：开（点关）':'振动：关（点开）')+'</button></div>'
   +'<div class="zrow"><button type="button" class="zbtn" data-do="xalarmExact40">开启精确闹钟</button>'
   +'<button type="button" class="zbtn" data-do="xalarmBattery40">忽略电池优化（保活）</button>'
+  +'<button type="button" class="zbtn" data-do="xalarmAutostart66">允许自启动（保活）</button>'
   +'<button type="button" class="zbtn" data-do="xalarmFull40">'+(preference('alarmFull40')!=='0'?'关闭全屏提醒':'开启全屏提醒')+'</button></div>'
-  +'<p class="zkbd">OPPO 保活：设置→应用→日序→耗电管理选「允许后台运行」，并在最近任务里锁定日序；通知管理里允许日序通知与锁屏显示。</p>'
+  +'<p class="zkbd">OPPO 保活三件套：①耗电管理选「允许后台运行」②允许自启动（上方按钮）③最近任务里锁定日序；通知管理允许通知与锁屏显示。退出应用（划掉后台）不影响系统闹钟登记，强行停止才会取消，需重新打开一次。</p>'
   +'<hr><b>流体云 / 通知岛</b><p class="zkbd" id="fluidState43"></p>'
   +'<div class="zrow"><button type="button" class="zbtn primary" data-do="xfluidTest43">测试上岛（5 分钟）</button>'
   +'<button type="button" class="zbtn" data-do="xfluidSettings43">打开实时活动设置</button>'
@@ -7758,7 +7766,7 @@ function icsEscape43(t){return String(t||'').replace(/\\/g,'\\\\').replace(/;/g,
 function icsTime43(ms){return new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
 function exportIcs43(){
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rixu//Planner//CN','CALSCALE:GREGORIAN'];
- for(const e of calEvents43()){
+ const seen66=new Set();for(const e of [...calEvents43(),...(typeof sysEvents66==='function'?sysEvents66().map(x=>({uid:'sys:'+(x.id||x.start),title:x.title,start:x.start,end:x.end||x.start+3600000})):[])]){const k=e.title+'|'+e.start;if(seen66.has(k))continue;seen66.add(k);
   lines.push('BEGIN:VEVENT','UID:'+e.uid+'@rixu','DTSTAMP:'+icsTime43(Date.now()),
    'DTSTART:'+icsTime43(e.start),'DTEND:'+icsTime43(e.end),
    'SUMMARY:'+icsEscape43(e.title),
@@ -10582,3 +10590,56 @@ body:not([data-density43="loose"]) .task-note{margin-top:1px}
 body:not([data-density43="loose"]) .lunar45strip{font-size:13px;gap:4px 8px}
 body:not([data-density43="loose"]) .lunar45strip .zbtn{min-height:30px;padding:3px 11px;font-size:13px}
 </style>
+<script>
+/* ===== 3.6.16 导出含系统待办 + 后台通知加固 ===== */
+function sysEvents66(){
+ try{
+  if(typeof android==='undefined'||!android)return [];
+  const raw=window.prompt('rixu.calexport','');
+  const arr=JSON.parse(raw||'[]');
+  return Array.isArray(arr)?arr.filter(e=>e&&e.title&&Number.isFinite(e.start)).slice(0,500)
+   .map(e=>({id:e.id||'',title:String(e.title).slice(0,300),start:e.start,end:e.end||e.start+3600000,
+    allDay:!!e.allDay,calendar:String(e.calendar||'').slice(0,80),
+    location:String(e.location||'').slice(0,200),notes:String(e.notes||'').slice(0,1000)})):[];
+ }catch(e){return []}
+}
+function sysToTasks66(out,events){
+ const have=new Set(out.tasks.filter(t=>!t.deletedAt).map(t=>t.title+'|'+t.date));
+ let added=0;
+ for(const e of events){
+  const d=new Date(e.start),date=iso(d);
+  if(have.has(e.title+'|'+date))continue;
+  have.add(e.title+'|'+date);
+  const id='sys'+Math.abs([...(e.title+date+(e.id||''))].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7)).toString(36)+added;
+  if(out.tasks.some(t=>t.id===id))continue;
+  out.tasks.push({id,title:e.title.slice(0,180),date,time:e.allDay?'':pad(d.getHours())+':'+pad(d.getMinutes()),
+   done:false,sample:false,list:'',notes:[e.calendar?'系统日历：'+e.calendar:'',e.location,e.notes].filter(Boolean).join('\n').slice(0,2000),
+   createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),deletedAt:null});
+  added++;
+ }
+ return added;
+}
+function readable66(){
+ const lines=data.tasks.map(t=>[t.date,t.time,t.done?'☑':'☐',t.title,listById(t.list)?.name||'',t.notes,...(t.steps||[]).map(s=>(s.done?'☑':'☐')+s.title)].join(' '));
+ const ev=sysEvents66();
+ if(ev.length){lines.push('','—— 系统待办（系统日历）——');
+  for(const e of ev){const d=new Date(e.start);
+   lines.push(iso(d)+' '+(e.allDay?'全天':pad(d.getHours())+':'+pad(d.getMinutes()))+' ☐ '+e.title+(e.calendar?'（'+e.calendar+'）':'')+(e.location?' @'+e.location:''));}}
+ return lines.join('\n');
+}
+/* 提醒优先级：任务/计时 > 习惯 > 倒计时，避免 64 槽被习惯未来 7 天和倒计时多档提醒挤掉任务 */
+try{
+ const origReminder66=reminderList;
+ reminderList=function(){
+  const rows=origReminder66();
+  const rank=r=>r.count?2:r.habit?1:0;
+  return rows.sort((a,b)=>rank(a)-rank(b)||a.time-b.time).slice(0,64)
+   .sort((a,b)=>a.time-b.time);
+ };
+}catch(e){}
+/* 应用开着时每 30 分钟强制重新登记一次（系统清理/权限变化后自愈）；切后台前也登记 */
+setInterval(()=>{try{if(typeof android!=='undefined'&&android&&typeof nativeSync==='function'){lastPlan='';slotPlans.length=0;nativeSync()}}catch(e){}},30*60000);
+document.addEventListener('visibilitychange',()=>{
+ try{if(document.hidden&&typeof android!=='undefined'&&android&&typeof nativeSync==='function')nativeSync()}catch(e){}
+});
+</script>

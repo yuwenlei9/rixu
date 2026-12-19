@@ -105,8 +105,20 @@ public class AlarmService extends Service {
             } catch (Exception ignored) {
             }
         }
+        // 3.6.16 双登记去重：同一 slot 2 分钟内只响一次（测试 slot 999 除外）
+        if (slot != 999) {
+            SharedPreferences p0 = AlarmScheduler.prefs(this);
+            long last = p0.getLong("lastRing_" + slot, 0);
+            if (System.currentTimeMillis() - last < 120_000) { stopSelf(); return START_NOT_STICKY; }
+            p0.edit().putLong("lastRing_" + slot, System.currentTimeMillis()).apply();
+        }
         Notifier.ensureChannels(this);
         Notification n = buildNotification();
+        // 先把通知发出去：前台服务若被系统拦（国产 ROM/类型限制），用户至少收到通知
+        try {
+            NotificationManager nm0 = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm0 != null) nm0.notify(notifId, n);
+        } catch (Exception ignored) {}
         try {
             if (Build.VERSION.SDK_INT >= 29) {
                 startForeground(notifId, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
