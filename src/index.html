@@ -2566,7 +2566,7 @@ function commit(assets={}){
  else if(!pendingWrites&&!failed)setStatus('本地保存')
 }
 function exportPack(){
- commit();const output=safe({version:7,schema:7,appVersion:'3.6.19',build:30619,exportedAt:new Date().toISOString(),...db})
+ commit();const output=safe({version:7,schema:7,appVersion:'3.6.20',build:30620,exportedAt:new Date().toISOString(),...db})
  // Skip unconfigured color preferences, keeping plain v7 backups readable by 3.5.0.
  output.settings=output.settings.filter(p=>!['color35','colorBank35','perfect37'].includes(p.name)||p.value||p.deletedAt);
  return output
@@ -5588,7 +5588,7 @@ const groups36=[
 ];
 function prefPage(){
  const detail={theme35:readKit35().name,ppal:profile().name,xsystem:'提醒与快捷键',export:'保存到本机',dark:preference('dark')==='1'?'已开启':'已关闭'};
- return `<div class="heading35"><div><h1>设置</h1></div><small>日序 3.6.19 · 30619</small></div>
+ return `<div class="heading35"><div><h1>设置</h1></div><small>日序 3.6.20 · 30620</small></div>
  <div class="prefGrid35">${groups36.map(([title,items],group)=>`<section class="settings36"><h3>${title}</h3><div>${items.filter(k=>k!=='clear-demo'||data.tasks.some(t=>t.sample)).map(k=>{
   const [name,glyph]=directory36[k];
   return `<button type="button" data-do="${k}" class="prefButton36"><i>${ic(glyph,group===0?22:18)}</i><span>${E(name)}</span>${detail[k]?'<small>'+E(detail[k])+'</small>':''}${ic('right',16)}</button>`
@@ -6565,7 +6565,7 @@ if(window.chrome?.webview)window.chrome.webview.addEventListener('message',e=>{
  const m=e.data;if(typeof m!=='string'||!m.startsWith('ai-result:'))return;
  try{const r=JSON.parse(m.slice(10));window.__aiFetchCb(r.id,r)}catch{}
 });
-window.__perfect37={build:30619,version:'日序 3.6.19',page37,cfg37,refresh37,noiseStop37,noiseStart37,noiseOn37:()=>!!noise37};
+window.__perfect37={build:30620,version:'日序 3.6.20',page37,cfg37,refresh37,noiseStop37,noiseStart37,noiseOn37:()=>!!noise37};
 })();
 </script>
 
@@ -10868,3 +10868,110 @@ window.__fix69={version:'3.6.19'};
 .pface.younuo68 .y68badge{right:1px;bottom:1px}
 #fast{opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 </style>
+<!-- ===== 3.6.20 插件区下移可折叠 + 整体美化 + 尤诺只露头（yun 2026-12-25 03:13/03:14） ===== -->
+<style>
+/* 尤诺只露头：大头特写，脸占满圆形，不要全身/半身小图 */
+.pface.younuo68{overflow:hidden!important;border-radius:50%!important}
+.pface.younuo68 img{transform:scale(4.8);transform-origin:50% 7%;object-fit:cover!important;object-position:50% 9%!important}
+.pface.younuo68 .y68badge{right:0;bottom:0}
+/* 插件折叠区：任务下方，折叠只露标题栏+数量 */
+#plugFold70{order:90!important;margin:18px 0 6px;border:1px solid color-mix(in srgb,var(--rule35) 78%,transparent);
+ border-radius:20px;background:var(--surface35);box-shadow:0 2px 8px rgba(35,30,20,.05),0 12px 28px rgba(35,30,20,.05);overflow:hidden}
+#plugFold70[hidden]{display:none!important}
+#plugFold70 .pf70head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+ padding:15px 18px;min-height:54px;color:var(--ink35);background:transparent;cursor:pointer}
+#plugFold70 .pf70head .pf70ic{flex:none;width:34px;height:34px;aspect-ratio:1/1;border-radius:11px;display:grid;place-items:center;
+ font-size:17px;background:color-mix(in srgb,var(--signal35) 13%,var(--surface35))}
+#plugFold70 .pf70head b{font-size:16px;font-weight:700;letter-spacing:.01em}
+#plugFold70 .pf70head small{color:var(--dim35);font-size:13px}
+#plugFold70 .pf70count{margin-left:auto;flex:none;background:color-mix(in srgb,var(--signal35) 14%,var(--surface35));
+ color:color-mix(in srgb,var(--signal35) 82%,var(--ink35));border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700;
+ font-variant-numeric:tabular-nums}
+#plugFold70 .pf70chev{flex:none;width:22px;height:22px;aspect-ratio:1/1;display:grid;place-items:center;color:var(--dim35);
+ transition:transform .28s cubic-bezier(.22,1,.36,1);font-size:15px}
+#plugFold70.open .pf70chev{transform:rotate(180deg)}
+#plugFold70 .pf70body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1)}
+#plugFold70.open .pf70body{grid-template-rows:1fr}
+#plugFold70 .pf70inner{overflow:hidden;min-height:0;padding:0 14px}
+#plugFold70.open .pf70inner{padding-bottom:14px}
+#plugFold70 #tools35,#plugFold70 #pluginbar,#plugFold70 #palbar{margin:0!important}
+#plugFold70 .plugin35{border:none!important;box-shadow:none!important;padding:2px 2px 4px!important;background:transparent!important}
+#plugFold70 #pluginbar:not(:empty){display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px!important}
+#plugFold70 #pluginbar button{display:flex!important;align-items:center;gap:10px;text-align:left;padding:13px 14px!important;
+ border-radius:16px!important;min-height:56px;background:var(--surface35)!important;
+ border:1px solid color-mix(in srgb,var(--rule35) 80%,transparent)!important;box-shadow:0 2px 8px rgba(35,30,20,.05);
+ font-size:15px;font-weight:600;color:var(--ink35)}
+#plugFold70 #pluginbar button.plug69quote{grid-column:1/-1;background:linear-gradient(135deg,color-mix(in srgb,#8b7fd4 16%,var(--surface35)),var(--surface35) 70%)!important}
+@media(max-width:360px){#plugFold70 #pluginbar:not(:empty){grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#plugFold70 .pf70body,#plugFold70 .pf70chev{transition:none}}
+/* 整体美化：间距节奏/卡片层级/字体层级/配色质感/顶栏底栏 */
+.content{gap:4px}
+#dayHead{margin-bottom:14px}
+.todayTitle35 h1,.heading35 h1{font-weight:780;letter-spacing:-.02em}
+.progress35 i{height:6px;border-radius:999px;background:color-mix(in srgb,var(--rule35) 75%,transparent);overflow:hidden}
+.progress35 em{border-radius:999px;background:linear-gradient(90deg,var(--signal35),color-mix(in srgb,var(--signal35) 65%,#8b7fd4))}
+.primary45head{margin:16px 2px 10px}
+.primary45head b{font-size:16px;font-weight:750}
+.primary45card{padding:16px 18px!important}
+.primary45title{font-size:17px;font-weight:650;line-height:1.45}
+.todayTools35{margin:18px 2px 10px}
+.todayTools35 strong{font-size:16px;font-weight:750}
+body[data-kit] .task{border-radius:14px;margin:4px 0;border:1px solid color-mix(in srgb,var(--rule35) 55%,transparent)!important;
+ box-shadow:0 1px 4px rgba(35,30,20,.04);padding:10px 14px}
+body[data-kit] .task .task-title{font-size:16px;line-height:1.5}
+.filter36{gap:6px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--rule35) 38%,transparent)}
+.filter36 button{border-radius:999px!important;border:none!important;background:transparent!important;padding:7px 13px!important}
+.filter36 button[aria-pressed="true"]{background:var(--surface35)!important;box-shadow:0 2px 8px rgba(35,30,20,.10);font-weight:700}
+#fast{border-radius:16px!important;padding:6px 6px 6px 14px!important}
+#fast .fastsubmit{border-radius:12px!important}
+.shelf36{gap:8px}
+.shelf36 button{border-radius:16px!important;background:var(--surface35);border:1px solid color-mix(in srgb,var(--rule35) 70%,transparent);
+ box-shadow:0 2px 8px rgba(35,30,20,.05);padding:10px 4px}
+.zcard,.jcard,.c42card{border-radius:20px}
+@media(max-width:820px){
+ #bottom{left:12px;right:12px;bottom:calc(10px + var(--safe));border-radius:24px;padding:6px 8px;
+  box-shadow:0 12px 32px rgba(35,30,20,.16);border:1px solid color-mix(in srgb,var(--rule35) 65%,transparent)}
+ #bottom button{border-radius:16px;min-height:48px;gap:2px}
+ #bottom button[aria-current="page"]{background:color-mix(in srgb,var(--signal35) 14%,var(--surface35))}
+ #fast{bottom:calc(84px + var(--safe))}
+ main,.collapsed main{padding-bottom:calc(190px + var(--safe))}
+ .todayTitle35{padding-top:4px}
+}
+</style>
+<script>
+(function(){'use strict';
+/* 插件区/尤诺一句移到任务下方 + 可折叠（状态记住，默认折叠只露标题+数量） */
+try{
+ const content=document.querySelector('.content'),taskArea=document.querySelector('.task-area');
+ if(!content||!taskArea)return;
+ const fold=document.createElement('section');fold.id='plugFold70';fold.setAttribute('aria-label','插件与陪伴');
+ fold.innerHTML='<button type="button" class="pf70head" aria-expanded="false">'
+  +'<span class="pf70ic" aria-hidden="true">🧩</span><span><b>插件与陪伴</b> <small>任务做完再逛这里</small></span>'
+  +'<span class="pf70count">0 个</span><span class="pf70chev" aria-hidden="true">⌄</span></button>'
+  +'<div class="pf70body"><div class="pf70inner"></div></div>';
+ taskArea.after(fold);
+ const inner=fold.querySelector('.pf70inner'),head=fold.querySelector('.pf70head');
+ for(const id of ['tools35','palbar','pluginbar']){const el=document.getElementById(id);if(el)inner.appendChild(el)}
+ let open=false;
+ try{open=preference('plugFold70','0')==='1'}catch(e){}
+ const apply=()=>{fold.classList.toggle('open',open);head.setAttribute('aria-expanded',String(open))};
+ head.addEventListener('click',()=>{open=!open;try{remember('plugFold70',open?'1':'0')}catch(e){}apply()});
+ apply();
+ const sync=()=>{
+  let n=0;try{n=customization.widgets.filter(w=>w.enabled).length}catch(e){}
+  fold.querySelector('.pf70count').textContent=n+' 个';
+  const tools=document.getElementById('tools35'),pal=document.getElementById('palbar'),plug=document.getElementById('pluginbar');
+  const vis=el=>el&&el.textContent.trim()&&getComputedStyle(el).display!=='none';
+  const has=vis(tools)||vis(pal)||vis(plug);
+  const pageOk=['day','all'].includes(typeof page35!=='undefined'?page35:'day');
+  fold.hidden=!(has&&pageOk);
+ };
+ sync();
+ new MutationObserver(()=>sync()).observe(inner,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+ setInterval(sync,1200);
+ window.__plug70={fold,sync,isOpen:()=>open};
+}catch(e){}
+window.__fix70={version:'3.6.20'};
+})();
+</script>
+
