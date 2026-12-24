@@ -2566,7 +2566,7 @@ function commit(assets={}){
  else if(!pendingWrites&&!failed)setStatus('本地保存')
 }
 function exportPack(){
- commit();const output=safe({version:7,schema:7,appVersion:'3.6.18',build:30618,exportedAt:new Date().toISOString(),...db})
+ commit();const output=safe({version:7,schema:7,appVersion:'3.6.19',build:30619,exportedAt:new Date().toISOString(),...db})
  // Skip unconfigured color preferences, keeping plain v7 backups readable by 3.5.0.
  output.settings=output.settings.filter(p=>!['color35','colorBank35','perfect37'].includes(p.name)||p.value||p.deletedAt);
  return output
@@ -5588,7 +5588,7 @@ const groups36=[
 ];
 function prefPage(){
  const detail={theme35:readKit35().name,ppal:profile().name,xsystem:'提醒与快捷键',export:'保存到本机',dark:preference('dark')==='1'?'已开启':'已关闭'};
- return `<div class="heading35"><div><h1>设置</h1></div><small>日序 3.6.18 · 30618</small></div>
+ return `<div class="heading35"><div><h1>设置</h1></div><small>日序 3.6.19 · 30619</small></div>
  <div class="prefGrid35">${groups36.map(([title,items],group)=>`<section class="settings36"><h3>${title}</h3><div>${items.filter(k=>k!=='clear-demo'||data.tasks.some(t=>t.sample)).map(k=>{
   const [name,glyph]=directory36[k];
   return `<button type="button" data-do="${k}" class="prefButton36"><i>${ic(glyph,group===0?22:18)}</i><span>${E(name)}</span>${detail[k]?'<small>'+E(detail[k])+'</small>':''}${ic('right',16)}</button>`
@@ -6565,7 +6565,7 @@ if(window.chrome?.webview)window.chrome.webview.addEventListener('message',e=>{
  const m=e.data;if(typeof m!=='string'||!m.startsWith('ai-result:'))return;
  try{const r=JSON.parse(m.slice(10));window.__aiFetchCb(r.id,r)}catch{}
 });
-window.__perfect37={build:30618,version:'日序 3.6.18',page37,cfg37,refresh37,noiseStop37,noiseStart37,noiseOn37:()=>!!noise37};
+window.__perfect37={build:30619,version:'日序 3.6.19',page37,cfg37,refresh37,noiseStop37,noiseStart37,noiseOn37:()=>!!noise37};
 })();
 </script>
 
@@ -10755,4 +10755,116 @@ document.addEventListener('keydown',e=>{
  .zchips button,.chip35{border-radius:999px}
 }
 @media(prefers-reduced-motion:reduce){.task,button{transition:none}}
+</style>
+
+<!-- ===== 3.6.19 真机反馈修复：圆形拉伸/插件设计/配色质感（yun 2026-12-25 03:02 很丑很不好用） ===== -->
+<style>
+/* 根因：3.6.17 全局 button{min-height:44px} 把圆形小按钮（头像/复选框）纵向拉成椭圆。
+   热区靠 padding/伪元素扩，元素本体锁定正圆。 */
+.primary45check,.check,.tick39,.pface,button:has(>.pface){
+ min-height:0!important;aspect-ratio:1/1!important;flex:none!important;align-self:center!important}
+.primary45check{width:26px!important;height:26px!important;border-radius:50%!important;
+ border:2px solid color-mix(in srgb,var(--signal35) 55%,var(--dim35));background:var(--surface35);
+ display:grid;place-items:center;padding:0!important;position:relative;cursor:pointer;
+ transition:background-color .16s ease-out,border-color .16s ease-out,transform .14s ease-out}
+.primary45check::after{content:"";position:absolute;inset:-9px;border-radius:50%}/* 44px 热区不拉伸本体 */
+.primary45check:active{transform:scale(.9)}
+.primary45check.done,.primary45check[aria-checked="true"]{background:var(--signal35);border-color:var(--signal35);color:#fff}
+.check{width:30px!important;height:30px!important}
+.check i{width:22px!important;height:22px!important;aspect-ratio:1/1!important;border-radius:50%!important;flex:none!important}
+.tick39{width:22px!important;height:22px!important;border-radius:50%!important}
+/* 头像：正圆裁切只露脸/上半身，禁止全身塞小圆、禁止拉伸 */
+.pface{overflow:visible}
+.pface.younuo68{border-radius:50%;box-shadow:0 3px 12px rgba(91,79,163,.30),0 0 0 2px var(--surface35),0 0 0 3.5px color-mix(in srgb,var(--signal35) 45%,transparent)}
+.pface.younuo68 img{width:100%!important;height:100%!important;object-fit:cover!important;
+ object-position:50% 12%!important;border-radius:50%!important;aspect-ratio:1/1!important}
+.pface img,.pface svg{aspect-ratio:1/1!important}
+.pface.younuo68 .y68badge{width:34%;height:34%;max-width:18px;max-height:18px;font-size:10px;right:-3px;bottom:-3px}
+/* 首要任务卡：层级与质感 */
+.primary45card{border-radius:20px!important;background:linear-gradient(155deg,var(--surface35),color-mix(in srgb,var(--signal35) 5%,var(--surface35)))!important;
+ border:1px solid color-mix(in srgb,var(--rule35) 75%,transparent)!important;
+ box-shadow:0 2px 8px rgba(35,30,20,.05),0 12px 28px rgba(35,30,20,.06)!important}
+.primary45card .badge,.primary45card .line35 .badge{background:color-mix(in srgb,var(--signal35) 16%,var(--surface35))!important;
+ color:color-mix(in srgb,var(--signal35) 78%,var(--ink35))!important;border-radius:999px!important;
+ font-weight:700;letter-spacing:.02em}
+.primary45empty p{color:var(--dim35);line-height:1.6}
+/* 插件区：图标卡片网格，尤诺一句陪伴气泡 */
+.plugin35 .chip35{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.plugin35 .chip35 button{display:flex!important;align-items:center;gap:10px;text-align:left;
+ padding:13px 14px!important;border-radius:16px!important;min-height:56px;
+ background:var(--surface35)!important;border:1px solid color-mix(in srgb,var(--rule35) 80%,transparent)!important;
+ box-shadow:0 2px 8px rgba(35,30,20,.05);font-size:15px;font-weight:600;color:var(--ink35);
+ transition:transform .14s ease-out,box-shadow .14s ease-out}
+.plugin35 .chip35 button:active{transform:scale(.97)}
+.plugin35 .chip35 .plug69ic{flex:none;width:34px;height:34px;aspect-ratio:1/1;border-radius:11px;
+ display:grid;place-items:center;font-size:17px;line-height:1;
+ background:color-mix(in srgb,var(--signal35) 13%,var(--surface35))}
+.plugin35 .chip35 button.plug69quote{grid-column:1/-1;align-items:flex-start;font-weight:500;line-height:1.65;
+ background:linear-gradient(135deg,color-mix(in srgb,#8b7fd4 16%,var(--surface35)),var(--surface35) 70%)!important;
+ border-color:color-mix(in srgb,#8b7fd4 35%,transparent)!important;border-radius:18px!important}
+.plugin35 .chip35 button.plug69quote .plug69ic{background:linear-gradient(140deg,#8b7fd4,#5b4fa3);color:#fff;border-radius:50%}
+.plugin35 .chip35 button.plug69quote small{display:block;color:var(--dim35);font-size:12.5px;margin-top:2px}
+@media(max-width:360px){.plugin35 .chip35{grid-template-columns:1fr}}
+/* 顶栏层级 */
+.todayTitle35 h1{letter-spacing:-.02em}
+</style>
+<script>
+(function(){'use strict';
+/* 配色升级：温暖纸感去土（更干净的暖白+深墨+克制陶土），清爽晨光微调。
+   仅当用户存的是旧默认八色时迁移；自定义颜色不动。 */
+try{
+ const OLDWARM=['#f7f0e3','#fffaf0','#3a2f22','#7a6a55','#e6d9c3','#b45a1f','#5a3d24','#fff6e6'];
+ const NEWWARM=['#faf7f1','#ffffff','#2c2822','#71665a','#eae1d3','#b45a1f','#43332a','#fff6e6'];
+ const OLDDAWN=['#eef6f1','#ffffff','#1d2b26','#5b6f66','#d7e5dc','#0e7c7b','#26337a','#fff8ec'];
+ const NEWDAWN=['#f2f6f3','#ffffff','#1c2b25','#5a6f64','#dde7df','#0d7a72','#26337a','#fff8ec'];
+ if(typeof kits35!=='undefined'){kits35.WARM[1]=NEWWARM.slice();kits35.DAWN[1]=NEWDAWN.slice()}
+ const cur=readKit35();
+ const eq=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every((v,i)=>v.toLowerCase()===b[i]);
+ let changed=false;
+ if(cur.base==='WARM'&&eq(cur.day,OLDWARM)){cur.day=NEWWARM.slice();changed=true}
+ if(cur.base==='DAWN'&&eq(cur.day,OLDDAWN)){cur.day=NEWDAWN.slice();changed=true}
+ if(changed&&typeof remember==='function'){remember('color35',JSON.stringify(cur));try{commit()}catch(e){}}
+ if(typeof skin35==='function')skin35(cur);
+}catch(e){}
+/* 插件卡片化渲染：图标+标题，quote 做尤诺陪伴气泡 */
+try{
+ const ICON69=[[/喝水|water/,'💧'],[/记账|账|expense/,'🧾'],[/专注|番茄|focus/,'🍅'],[/晨间|morning/,'🌅'],
+  [/早睡|睡|sleep/,'🌙'],[/运动|sport/,'🏃'],[/元旦|倒数|countdown/,'🎆'],[/图片|转换|image/,'🖼️'],[/散步|walk/,'🚶']];
+ widgetRows=function(){
+  return customization.widgets.filter(w=>w.enabled).map(w=>{
+   if(w.type==='quote')
+    return '<button type="button" data-do="pwrun" data-id="'+E(w.id)+'" class="plug69quote">'
+     +'<span class="plug69ic" aria-hidden="true">✦</span><span><b>'+E(w.title)+'</b>'
+     +'<small>'+E(w.text)+'</small></span></button>';
+   const desc=w.type==='countdown'?countdownLabel(w.text):'';
+   const ic=(ICON69.find(([r])=>r.test(w.title+' '+w.id))||[])[1]||'🧩';
+   return '<button type="button" data-do="pwrun" data-id="'+E(w.id)+'">'
+    +'<span class="plug69ic" aria-hidden="true">'+ic+'</span><span>'+E(w.title)
+    +(desc?'<small style="display:block;color:var(--dim35);font-weight:500;font-size:12.5px">'+E(desc)+'</small>':'')
+    +'</span></button>';
+  }).join('');
+ };
+ try{render()}catch(e){}
+}catch(e){}
+window.__fix69={version:'3.6.19'};
+})();
+</script>
+<style>
+/* 3.6.19 自查二轮：头像 max-width 压宽不压高仍椭圆 -> 高度跟随宽 */
+.pface{height:auto!important}
+.dayPal35 .pface{width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important}
+.plugin35 .chip35 button>span:not(.plug69ic){background:transparent!important;padding:0!important;border-radius:0!important}
+.primary45card .line35>span:first-child{background:color-mix(in srgb,var(--signal35) 14%,var(--surface35))!important;
+ color:color-mix(in srgb,var(--signal35) 80%,var(--ink35))!important;border-radius:999px!important;
+ padding:4px 11px!important;font-weight:700;font-size:13px}
+.primary45card .line35>span:last-child{color:var(--dim35);font-size:13px;font-variant-numeric:tabular-nums}
+.primary45star{min-height:0!important;aspect-ratio:1/1;width:30px;height:30px;padding:0!important;align-self:center}
+#fast{background:var(--surface35)!important;box-shadow:0 8px 28px rgba(35,30,20,.14)!important}
+</style>
+<style>
+/* 3.6.19 自查三轮：头像放大裁脸（原图方形全身，小圆里太小） */
+.pface.younuo68{overflow:hidden!important}
+.pface.younuo68 img{transform:scale(2.35);transform-origin:50% 16%}
+.pface.younuo68 .y68badge{right:1px;bottom:1px}
+#fast{opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 </style>
