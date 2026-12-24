@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="日序">
 <meta name="description" content="日序，每天安排任务、标记重点、记录完成进度。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data:; font-src data: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'"><title>日序 · 清单与日记</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: 'self' file: https://rixu.exp; media-src blob: data:; font-src data: blob: 'self' file: https://rixu.exp; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'"><title>日序 · 清单与日记</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233A7BFF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231F4FD8%22%2F%3E%3C%2FlinearGradient%3E%3CclipPath%20id%3D%22clip%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23clip%29%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Crect%20x%3D%22118%22%20y%3D%22162%22%20width%3D%22152%22%20height%3D%2254%22%20rx%3D%2227%22%20fill%3D%22%23B7D2FF%22%2F%3E%3Cpath%20d%3D%22M116%20302%20L220%20398%20L402%20188%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%2264%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <!-- manifest -->
 <style>
@@ -2566,7 +2566,7 @@ function commit(assets={}){
  else if(!pendingWrites&&!failed)setStatus('本地保存')
 }
 function exportPack(){
- commit();const output=safe({version:7,schema:7,appVersion:'3.6.17',build:30617,exportedAt:new Date().toISOString(),...db})
+ commit();const output=safe({version:7,schema:7,appVersion:'3.6.18',build:30618,exportedAt:new Date().toISOString(),...db})
  // Skip unconfigured color preferences, keeping plain v7 backups readable by 3.5.0.
  output.settings=output.settings.filter(p=>!['color35','colorBank35','perfect37'].includes(p.name)||p.value||p.deletedAt);
  return output
@@ -3320,7 +3320,7 @@ function repeatSummary(){
 }
 
 const defaults={
- pal:{costume:0,unlock:0,cut:0,extraFinishFx:'',extraClearFx:'',extraLaterFx:'',extraRemindFx:'',extraFinishClip:'',extraClearClip:'',extraLaterClip:'',extraRemindClip:'',posX:90,posY:80,name:'小序',tone:0,palHue:'',palLine:'',finished:'',delayed:'',size:52,round:true,position:0,calm:'',happy:'',tired:'',clear:'',sound:false,volume:35,seconds:3,loop:false,finishClip:'',clearClip:'',remindClip:'',laterClip:'',finishFx:'',clearFx:'',remindFx:'',laterFx:''},
+ pal:{costume:0,unlock:0,cut:0,extraFinishFx:'',extraClearFx:'',extraLaterFx:'',extraRemindFx:'',extraFinishClip:'',extraClearClip:'',extraLaterClip:'',extraRemindClip:'',posX:90,posY:80,name:'尤诺',tone:0,palHue:'',palLine:'',finished:'',delayed:'',size:52,round:true,position:0,calm:'',happy:'',tired:'',clear:'',sound:false,volume:35,seconds:3,loop:false,finishClip:'',clearClip:'',remindClip:'',laterClip:'',finishFx:'',clearFx:'',remindFx:'',laterFx:''},
  style:{accent:'#3866d6',paper:0,pattern:0,scope:0,alpha:10,zoom:220,layout:0,font:0,heading:0,writing:0,fontsize:16,leading:16,gap:0,edge:14,compact:false,shadow:true,texture:'',nightTexture:'',typeface:'',author:'',logo:'',location:3,opacity:68,marksize:32,markcolor:'#465678'},
  widgets:[]
 };
@@ -5568,7 +5568,7 @@ const directory36={
  xfocus:['番茄钟','timer36','专注 计时 倒计时 pomodoro'],calendar:['日历','calendar','月历 日期 安排'],xtrash:['回收站','trash','垃圾箱 已删除 恢复 找回'],
  search:['搜索','search','全局搜索 查找'],xhub:['效率中心','grid36','效率 工具箱 容量 星标上限'],xsuggest:['今日建议','spark36','推荐 顺延'],xwaiting:['等待与依赖','clock','等待中 前置任务'],xstats:['一周回顾','chart36','周报 年度热力图 复盘 统计'],
  theme35:['主题与颜色','palette','配色 八色 主题色'],dark:['深色模式','moon36','夜间 暗色 深浅 亮色'],look:['背景与横幅','image','壁纸 背景图'],pdesign:['纸张、字体与水印','layers','外观 字号 字体 纹理 排版 版式'],
- ppal:['自定义陪伴','face36','定制伙伴 小序 头像 配色 性格 台词 声音'],phome:['陪伴与成长','sprout36','活力 奖励 足迹 徽章 伙伴'],
+ ppal:['自定义陪伴','face36','定制伙伴 尤诺 头像 配色 性格 台词 声音'],phome:['陪伴与成长','sprout36','活力 奖励 足迹 徽章 伙伴'],
  templates:['计划模板','book','批量输入 模板'],xsystem:['系统提醒与快捷键','bell36','系统通知 快捷录入 键盘 免打扰'],notify:['前台通知','bell36','浏览器权限 通知'],
  pai:['AI 接口与授权','spark36','人工智能 大模型 key API 聊天 小结 拆解'],
  export:['导出备份','download','数据 JSON 加密 完整 导出'],import:['合并备份','upload','数据 导入 恢复 JSON'],rollback:['撤销上次导入或还原','return36','回滚 恢复 快照'],xhistory:['本机恢复点','history36','快照 还原 恢复 历史备份'],
@@ -5588,7 +5588,7 @@ const groups36=[
 ];
 function prefPage(){
  const detail={theme35:readKit35().name,ppal:profile().name,xsystem:'提醒与快捷键',export:'保存到本机',dark:preference('dark')==='1'?'已开启':'已关闭'};
- return `<div class="heading35"><div><h1>设置</h1></div><small>日序 3.6.17 · 30617</small></div>
+ return `<div class="heading35"><div><h1>设置</h1></div><small>日序 3.6.18 · 30618</small></div>
  <div class="prefGrid35">${groups36.map(([title,items],group)=>`<section class="settings36"><h3>${title}</h3><div>${items.filter(k=>k!=='clear-demo'||data.tasks.some(t=>t.sample)).map(k=>{
   const [name,glyph]=directory36[k];
   return `<button type="button" data-do="${k}" class="prefButton36"><i>${ic(glyph,group===0?22:18)}</i><span>${E(name)}</span>${detail[k]?'<small>'+E(detail[k])+'</small>':''}${ic('right',16)}</button>`
@@ -6565,7 +6565,7 @@ if(window.chrome?.webview)window.chrome.webview.addEventListener('message',e=>{
  const m=e.data;if(typeof m!=='string'||!m.startsWith('ai-result:'))return;
  try{const r=JSON.parse(m.slice(10));window.__aiFetchCb(r.id,r)}catch{}
 });
-window.__perfect37={build:30617,version:'日序 3.6.17',page37,cfg37,refresh37,noiseStop37,noiseStart37,noiseOn37:()=>!!noise37};
+window.__perfect37={build:30618,version:'日序 3.6.18',page37,cfg37,refresh37,noiseStop37,noiseStart37,noiseOn37:()=>!!noise37};
 })();
 </script>
 
@@ -9054,7 +9054,7 @@ textarea.ai54field{min-height:84px;resize:vertical;line-height:1.55}
 .ai54feat{transition:transform .15s,box-shadow .15s,border-color .15s}
 .ai54feat:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--signal35) 14%,transparent)}
 .ai54feat.on{background:linear-gradient(140deg,color-mix(in srgb,var(--signal35) 16%,var(--surface35)),var(--surface35))}
-.ai54chip{transition:all .15s}.ai54chip:hover{border-color:var(--signal35)}
+.ai54chip{transition:border-color .15s,background-color .15s,color .15s}.ai54chip:hover{border-color:var(--signal35)}
 #ai54care{border:1px solid var(--rule35);border-radius:18px;padding:13px 16px;margin:10px 0;line-height:1.65;letter-spacing:.03em;background:linear-gradient(140deg,color-mix(in srgb,var(--signal35) 12%,var(--surface35)),var(--surface35))}
 #ai54care b{letter-spacing:.05em}
 
@@ -9119,7 +9119,7 @@ function prompt54(kind,q,ctx){
   count:'推荐值得设置倒计时的日子，每行一条，格式严格为「标题|YYYY-MM-DD」。只输出这些行。',
   habit:'给出最多六个可坚持的习惯，每行一个，简短具体。只输出习惯行。',
   recap:'给今天写一段温和简短的小结，肯定已完成的事，未完成的轻轻带过。',
-  chat:'你是日序里的陪伴助手，语气温暖简短、不说教。今天是'+today+'。结合附带的任务/倒计时/习惯帮用户安排：先指出首要任务是哪件、为什么（重要且紧急：截止近/他人在等/后果大），再给计划，计划每行格式「YYYY-MM-DD HH:MM 标题 #分类 !高」，可被一键添加。'}[kind];
+  chat:'你是尤诺，日序里的陪伴助手（星辰、思考、陪伴、灵感；安静理性带一点梦幻，有个性不说教），语气温暖简短、不说教。今天是'+today+'。结合附带的任务/倒计时/习惯帮用户安排：先指出首要任务是哪件、为什么（重要且紧急：截止近/他人在等/后果大），再给计划，计划每行格式「YYYY-MM-DD HH:MM 标题 #分类 !高」，可被一键添加。'}[kind];
  const user=[q,ctx].filter(Boolean).join('\n');
  if(kind==='widget')return {messages:[{role:'user',content:q}]};
  return {messages:[{role:'system',content:sys},...(kind==='chat'?hist54:[]),{role:'user',content:user||'（无输入，请根据附带内容处理）'}]};
@@ -9409,7 +9409,7 @@ function careCard54(){
  if(preference('aiCareDismiss54')===today)return;
  const content=document.querySelector('.content');if(!content||content.querySelector('#ai54care'))return;
  const div=document.createElement('div');div.id='ai54care';
- div.innerHTML='<b>💛 小序关心</b><div>'+E(careText54())+'</div><div class="zrow" style="margin-top:8px">'
+ div.innerHTML='<b>💛 尤诺关心</b><div>'+E(careText54())+'</div><div class="zrow" style="margin-top:8px">'
   +'<button type="button" class="zbtn primary" id="ai54careChat">和 AI 聊聊</button>'
   +'<button type="button" class="zbtn" id="ai54careOk">知道了</button>'
   +'<button type="button" class="zbtn" id="ai54careOff">关闭关怀</button></div>';
@@ -9649,7 +9649,7 @@ async function execute55(forceIntent55){
    }
    show55(label+' …',note);
    const {answer,ms}=await ask55(intent55==='chat'
-     ?'你是日序里的陪伴助手，用户在闲聊/表达情绪。语气温暖简短、不说教、不布置任务，除非用户明确要求。'
+     ?'你是尤诺，日序里的陪伴助手（星辰、思考、陪伴、灵感；安静理性带一点梦幻，有个性不说教），用户在闲聊/表达情绪。语气温暖简短、不说教、不布置任务，除非用户明确要求。'
      :'你是日序里的助手，用户在提问。结合附带任务/倒计时/习惯直接回答，简短准确，不要生成任务清单。',q,ctx55());
    record55(intent55,q,answer,true,ms);
    show55(label,note+'\n'+answer,[['打开 AI 助手页',()=>window.openAi54&&openAi54()]]);
@@ -9668,7 +9668,7 @@ async function execute55(forceIntent55){
      [['接入 AI 更聪明',()=>window.openAi54&&openAi54(),true]]);
     record55('arrange-local',q,localArrange55(),true,0);done();return}
    show55('✨ AI 正在安排…','结合你的任务和倒计时想一想');
-   const {answer,ms}=await ask55('你是日序里的陪伴助手，语气温暖简短、不说教。今天是'+today+'。先指出首要任务是哪件、为什么（重要且紧急），再给计划，计划每行格式「YYYY-MM-DD HH:MM 标题 #分类 !高」。',q,ctx55());
+   const {answer,ms}=await ask55('你是尤诺，日序里的陪伴助手（星辰、思考、陪伴、灵感；安静理性带一点梦幻，有个性不说教），语气温暖简短、不说教。今天是'+today+'。先指出首要任务是哪件、为什么（重要且紧急），再给计划，计划每行格式「YYYY-MM-DD HH:MM 标题 #分类 !高」。',q,ctx55());
    record55('arrange',q,answer,true,ms);
    show55('✨ AI 安排',answer,[['✅ 把计划添加为任务',()=>{
      const rows=lines55(answer).filter(l=>/\d{1,2}[:：]\d{2}/.test(l)).slice(0,30)
@@ -10392,7 +10392,7 @@ async function handle59(q,env){
 window.__ai59={handle:handle59,stats:stats59};
 })();
 </script>
-<!-- ===== 3.6.13 小序原创 2D 形象 + 陪伴成长并入 AI 技能（去重） ===== -->
+<!-- ===== 3.6.13 原创 2D 形象（3.6.18 默认改尤诺，见文末层） + 陪伴成长并入 AI 技能（去重） ===== -->
 <style>
 .pface .xiaoxu60{animation:xiaoxuFloat60 3.2s ease-in-out infinite;transform-origin:50% 85%}
 .pface.happy .xiaoxu60,.pface.clear .xiaoxu60{animation:xiaoxuBounce60 .7s ease-out}
@@ -10643,3 +10643,116 @@ document.addEventListener('visibilitychange',()=>{
  try{if(document.hidden&&typeof android!=='undefined'&&android&&typeof nativeSync==='function')nativeSync()}catch(e){}
 });
 </script>
+
+<!-- ===== 3.6.18 尤诺默认形象 + 自找优化（yun 2026-12-25 批准自己看着改） ===== -->
+<style>
+/* 尤诺默认形象：奶油毛衣数字人，星辰银紫点缀；状态靠滤镜/角标区分 */
+.pface.younuo68{position:relative;display:inline-block;line-height:0}
+.pface.younuo68 img{width:100%;height:100%;object-fit:cover;display:block}
+.pface.younuo68.circle img{border-radius:50%}
+.pface.younuo68.happy img,.pface.younuo68.clear img{filter:saturate(1.12) brightness(1.04)}
+.pface.younuo68.tired img{filter:saturate(.72) brightness(.96)}
+.pface.younuo68 .y68badge{position:absolute;right:-2px;bottom:-2px;width:38%;height:38%;max-width:22px;max-height:22px;
+ display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#8b7fd4,#5b4fa3);color:#fff;
+ font-size:11px;line-height:1;box-shadow:0 1px 4px rgba(60,45,120,.35)}
+/* S6 焦点统一：signal 2px outline + offset */
+:focus-visible{outline:2px solid var(--signal35)!important;outline-offset:2px}
+/* O5 数字等宽防倒计时/计时跳动 */
+.dm43num,.c42num,.dial,#timerDisplay,.pscore,time,.znum68{font-variant-numeric:tabular-nums}
+/* S5 badge 圆角收敛为胶囊一档 */
+.badge{border-radius:999px}
+/* 性能：长列表离屏渲染跳过（不改布局） */
+.task,.jcard,.hrow35{content-visibility:auto;contain-intrinsic-size:auto 56px}
+@media(prefers-reduced-motion:reduce){.pface.younuo68 img{filter:none}}
+</style>
+<script>
+(function(){'use strict';
+const YOUNUO68='data:image/webp;base64,UklGRuoaAABXRUJQVlA4IN4aAACwdgCdASpAAUABPmEwlEekIyIhI/NZyIAMCWdu4XdhB5T+XcP7p2D55h+nl6lOdA3Yz10+i5vmmV41K1C/aeZ/jD9A8Bf5l+Q/6nrX7V+AQ7btCO+HkB/b+bv6R/nPRp/afRXwzfuX+79gf+h/6n9jvaE0cfZHsJjSvSSbLiQQsyGR//dzZQX1+vRREzMzMzMzMzMUOF8tvhvZzuhAESPTCYEyfahTglkVbI3d3d3d3d3X9QtHMniqsqWM08xXII+D9zFgYdS90Mso11Q5QM2RWnRRavSSQMltGZfPKaBUps/FMaZMbilu0gx5LXk7S04PupJbjTW+StOiii9cnYz2xYFPOhr//R8XY2TQL/WHjUisrNgYx3EOxFJgxhEli+FVVVVLBd5Yyl6xc9lr4WDaTkQTYQ1mtAeEW9bj3UTavjPdUmRrVRLOlz8Int7u7u7uxIwlMFs11hXzlKKxYLHZ9cpHNqgNZMmYSuS+SvJHOOpkYBnxnwFWNKXyVp0UWjHmyGOKcOhnXnazJFvF3slRH67Ng6jC5LKFW2RMqonFoSCNTGXjVRMD3gObH0tGt8ladE82wMlpBsGKOSCByak5dtGimkPYpskYh04hW/7QetHFgajHknaeY/JYEYv5FrJNFYstFFq9JJKerozkn2roEGH5a3RSDjY+mRpEU3ndA0GWZ9xveivRJlfOH6t58+aMFtsPOmt8ladC8YiGHMMU6ZXQ5XX12GTbxiXVBnKqaKt9ccQiolvG0RtnH5wcPBJXUhr/7dXqlpP6WNFq9JJuwXZvF6KiWY21wSr7yGSdgq8uYGoD2uR72lAe1vA4aBxIBu7u7u7sgOrCLwQBDpW85Yht1ScIlHxoG5QCpKt2T3lMnKS/+igzSRGbp4nixjMzMzMzGwGNKldKg9lb6Xv8/TEKcIzIbmlG48c92FeAZLOH5PV5YHQnXwvAEyStOii1aTgQKe//S9Fqvz2XhLaTpvd03gkd6vnfOAABso1ImywazjBpzg12U2tkVqNb5K06J61YZRfPuF11to3Enqgf1wb43zKoCu/EwNsRrdLvuPLRB5PT7r/J0XK2WJ3d3dA9wa0LCoUQHYvDQtuQ64NDcaWPr4/YIC32Y19Oxhsanbdz+19xsVDATOUzMzMzGLSARtH8vVvRkKdr9ZpOX3NV+d9SZyoB7r8zztvn1GTj3Ci81hVVVVVVVZAzcUbLRwb2HpAxW7AmPFz13uZg6GhbjLICO7u7u7u7u6B6l+CpsHKmxXuoNv23Gpid3cwAAP7/79AYCMoMeRzQRtoBryfrAB3famf4Yz0dP4tcH2s2XQ+ufJ9QZ4uzTkOdpd8Y4Vyg1ovSQfAZhG9VTWQI5nHl0nPeyx+R4TYOrVHlJmFdQFaMa6Co34f6ggX7ngVYSeNbpBePD4TMKEcu+UF3lBlXw6zHL3AjJbMJT1Ys0WVvT1XZCknM+xIA7F+EUJNX03Hnsr7p6gwsaBSmCoeqmh7n8a6o2Ih9tNJH8kiV7Htx9hJeMO/fXOpqMRGRGWo6T86Bs6UT73C1a8sKMMijg8JECkNz6FdtBLVIZRrXLAkONcNz8F4jRvj2Btnfl+wWSALKvouUE3tp/fvBb53tU2ISU5RfvkaOk6x9MT2bQuKJr9quWod6YOoLND5epW91pNtpo9bL/yJhxtWJ8Ys8vb/bVeGmy3MgkAQAQ36SVGnfiuuFXpivgi699nJsVxMoeQwFmnETn9bqxlqWukZu0hoXV6OD43wQwsHsNVzGXu+xMzC5VCa5eR2PVAupOiRqJDKzcchD9eYCHtcR9a3+Ov2O7sz3sNaa0iMLHwg95cNlLdsJt5YU3cyG4ZDxHTragh6rFiLqPa8HhggLAw8EoG/mHikniz8k7M5XmKna+LR929+v/g1fWOuSyj+DBk+2S8IV4wVEFDzRuZYfyTmbRt0TTGXWKNwa/VHvUB3Ejqd4mKtPo29gcE7YMTYP8s1H0gPVRfLIsSZTdX1FbHKdyd0xpHyyp3aa2WGehjctYNs54AUMfKZUshs7y2e+JAXo7R6+vzjolw0ZrOwOJ5yaERwHaqqb5mfSJsV0zz5kv3tksaL1ExkJsRLJuHIw+0//uv4XFI2WbXm/bPPBMFfeTPlIXj5pgHm4Li/3HJjNIu6qNCXivERmZ57neP/eAMqYS3OWATSOANLRJOPs4qeN6ZFh8O9ry/xlgs3iRa8SHQGcBd+IkMH6BEn+pVCciz86QZLu9ABvlIkwxaGF+DauduysXltAnDnkDjjKEP7LfDYZj6QaQETKLPg0PmOtMK56TrFEJAY15blW+K4schOz2MMNDzcqIzwDI/MXan9Hw6f++fq2Yanl/6rIWvjn1R+FogGMgg7ci3A6d774Y8EWjMDeiCC6HD9dFpyRjHUoOl4Hvv1ogdcknqkC/8rGmvSJ+NH0wvYAH395CCpnC6ct9wnF6ZmFRUIPZJQhFg6qOrrpQKNloW1/2PBI2KsbFMRaG8WqS08vOyn+gRmkEVyBdPlnsTb+SWS+20JaRj9ZRwfQMb+AXTA1Sw4v+QRfXoUZ5kMldjhUalJJd7k1jy+PP+FllFPi7Dw/jbaQ6FnG8By/CaW36J9MbTgPU/PEmKCX5UX8jRjWkTEcvKAAwdQ6w+kf4HompWpAE2AfmZVl00mkAIZtKoxfAojBcaB5S/fUiMHgOUgZonF6dxVvo7049/guExL45j1O/jJwcti5n8BJc5B/bxLTcffJpZq70sWroEibrMHb0r1jAEJMvB/FEWn85c/ZlIabKTGYnrV1r96U3hQRkFOeJ3sSMUVxFnyYVVjolv13dv5BoJpYgDJCaHiLy/VUdQk9HVR/wEVhXAwtoVKAxvEnjbCOfwi6Fe45PXQyqwxcAvXE9ETSbUcxE1ikK8KTWW3LlxJ9epcsisLNo9vKA2mwstOrLXt6ADy6U04Iw2J5Slf8XrK6DWKt9FeCvLgfC8IWab8lWohjNItMpGlzcP/xSsb7acpUgeu42HythcIMo6QI/wm1FEQFF0ri35b0trdQ+mO7XPvG4a6y4v3JPXdePrBpURgAP+EkvXZMDFe4eTHw2wgy6OewzGHFFFF/2WWQoxLFdNwoyoTN+r/n2214EnCMv+cTfNYzFZ22DPOlHgfOxzAnTQfUhoqAs9SV7IsdqapVNXoNTED1gq2Ge4bR7HbYtVTzjWu7II1ya88xmyWrlVkh/EXHv29DNI8TPXUdarD4Dglk0pq2UTy20Mwl+MMyi9gkPcfKHFMMod6hYG2NfUiuQZLW6+Ns5sDmSwU2eokf+N+UA4LHxk8U+2/WGRu/rxT304u9YcBRdlCLTniWl7FFYDm7TF5wBdcoTL8N/pkpvNi9k7qQ0qLsybeT5p9ZcfZIZlX8wSoAhaN6Iv3/1D6l2HkJwTcHULqgfBZ0URKFXHqOelpECNwpuLHpI84hQ+SZAUcrV6jhX19T/n8YFQrhNXCTX0KgJFVXsJWc+cz0H+iNdUjZXWznruNGe0tn4DCFXRDAP9M/pVhy683Tigj0quTavAcjAbYQbSytPXrkT0YeerK+Wl4M8p8hS4bdvPB1MB7VfESg59lu8ozUiFRbp2vVL9F1mYGkp9nNhJQfoLyoznsCPDkr3ZxTjBqNP30XPJgm2OVv7Zy72HEjIstfobGEx5F+YeCPVuOu0e+ghuQlq/2YFA5pFetcpAydjq4q4yAhHwhwRkG2Dn+xaXL0wesWfF2FVzxi2WrNOmlNoktL30n8fZr8byqb2/TR8DjS4WKyJRbKgmKJls31yH2G7nJDxwlrsZmAydlXkzKnPkMpcKXfj0B+izahFJuUJTKiu3aXNHw8fyS35h7zi+1XklzuskzfTSMYPwqFaLfJnOSg97i+XeIngpaUZOapI0XJUfTt+WWkJgAfiGLOhSR6QfuILHOUKdgLYW/mm4a12CbdrpsIiemGlSDnxZB1xv4wXO5VJWbbK0qUB1R3vnLtFkkF7q0IW02zq4/JdfM5/jHkzW2P6h7KwW1V54zGO6RhUVSTBUd1eJpEO4nrj3K7W9fXk7YoUbm7KS6zUUFKl6uY7CGY2V7btP7dwc9XEYJbL3VYXQbxrAK7HsNYvtTIiYm59zr2XK7+gL49YK0uWyJi2CTTXaPeNj5pXPXN6d4L1s6hEkz4KLqqJoy+bI610PFKbpMduJTPCbXBBfdZ+gGRkE10N1fprp6e3LWCiBKQ/3oD2TZoYHB+ev5lfUydSXKKARGMNSvRzgqwVPFGN/YKaPWFqPJiWslccjYZTg0wCHxnEKd33Z+QU8HcfrwkagqMehH9eDsfAAkIkgvIG63QGhQDOfGipOzhNGAw7fMh1ZH79OI9PQbQVgVf3/tJjgw9taenGBeNqY+x+02knlI3qsUDpmrGMxw8ozdualnkWZwgeCDFy6ztCUpwEQTKh8EPBEnhz9XowMBIv3ngXCBhAcjMMGO78YYwEtIthMWP8cupNgYpCjJVei9DhdDwF0rVOr+6bhJ27uOOVrOBy7ig6IV23HKso7ycIO+ZOXZpAWIRPgFH4n8hBRs/heDn4Hml/c24SiE1pOUpWoCJ0bUVxBbXSPptrGLx+kuZgMEMHY0jmCvLrPpnWUm4L30t2+ej67duEryDe+yIDMBid6qnFh16p0fwh94Djkl6JPVpbV8J+XWCN02taKUFGTXgjlrevwsNjnfh5iNAx/Ps0M6bOP+r+om2saA0aLZ3CLWlvk0QH+XI0qAc9fWP62za/+8GIMTqnSHUqGV1zyQgPa4bWRjNAkn+5YFKwFeJyWfbALE83feLlKWJlnv9AuJP5eSY0p39I9SUpIr9lx40CDkcAHGb/YqWVi9D2HpmqV0JIGQNquIYJ0i9C5kXg/OHmzwfbjP/IIU5Ru9hl1BJ9M9SbynOafQqxnNDzjuru3vQ8RfWNykC3BWYM3610d0i7lkkIPnZj2NZf8KtEJ36i9XLOUifSFOVK12TXqoWHDTvRTuhx4j9IPDAjVbUFX6dBAVCB0Iu6gAdYEBNrPHe5aSZ7RKj5AgMInPQUu9bLdOzlP8UwWPauwRMqrjJpNjeMPBTM1GywnYT2zscRkU3kVreRx21OhAO02qnBPKt3AxfJY6A8ygj43lHm7rONOXTQwQbbiKLMTPcBPDZhFT72pOtnAHYU+DmoSX49aAUo923zyPq1aiFsg6KKDIld1kKA/K5GuRZ+R8mHWjpCzt0w63R2r8bL/ez8Bt3YTGkd9iICAkfgU5aseecQrPLEVkqg3PkpkIlHJgzizoVmTSlcgL8KxDKS2GtTN30TMLHgS8JR92QOhFUwvcQdevnOVz9ht/ePJ5oG1vG6ROVwlpnZZ9W7yeeZAph0MCu/tFONlqeJAbeiTUOn+fCE4qrHslqvA8g5g8ehRfyKccMVdn2SbmEw7b5aLJC+W39HVaFjVQj5jE8cHHUrtxL0XsuwSuMrPzUp9Ua+7cIWbKGpGeP8DtMzroHlwxZz13c9v+Uf28mYWd32ujp9o2YCHJRY9cSTc8VazqTZ4I2dr/CgWI84DRqKDKl8vrfeq3RYFT7uoXtTgcJ3ZUR/+x7chvmKKYkJv83CZxYB62iaPciwy8VbV3dvls7Ibhy3W0YOjSikZTraoEhW8Yc8oy607YmMJcpqx9dSfFE9oJGkK81OUkf9v4mUP25zM5YbFM+RylJZT68k+1K9wPXC0wAeJMJGY65UWPqZhthN5a/BPLHqw0DExB9srRj/Tt6GKViOUCNjKB67cAKfhrwQvskJUoGuFgLw1pqfPtrkXSpHXoixxshNN/ntFNCw24wtkGicODw0mRwFfQ/jUWjZkGx1OLkL4i5ODvJJ7bpz1F/3ygDTYhPu7DAmR9saGR6wc7eVpgNkQPXYOfJsSDrzmnA/faDa0bQToXxYem8Y9xgjvNax/z8nOqhNtKsJdgag4Z5F+951Ub/jSF+mq+tsVqZ+UbKhQvYPkpz9IcurnrMV0terZsjj9YwJeUpl8fVCfxYplVqRa5xkUbRPkGW6eduCLnCzZPE4wPpuv/NYzdfdYcIx+sQVv3hyCQbx+JyIXhXC/us2GtoQMiSBVU2CYVgGKS2NpZF6zBXOKl3smYeFu5mPDwbQCvHNFL2D8o5/NyRwi54y3zG9Qf9RZ1vZm5YUqwzQbhHuQVeTLH8El0WNJTmTVjwHZ2NnIhHLfR39+cSIX6nHqGBf+VlVm5KrBVLPTgHq4Lg8MFmW/Ee/DnRgRzLLe+pDLgW2L0HBo9VKHkMuiunHRKNiDYiBlV/Zr94rWt/AzTGr7UTquWbWJZ49xnpK3ORMenaxrUWbJO9pUw5bYdu2MtWpf7CSY7G/lABqM42y+PLnn584PXxJnT0xbVdBMxLmJzd0CWdXBlDS6wVmO/T+fp/KNwrxEdP1UtgnLSc07g/uKfkEOCuJCRIG6oWgDoeciUQsAmvgxVp9b1wsEt9o+a7y3kNMij15gl0Upfyf8AO+ptriBnawAXL6DCUzuT1WFyZttZA+PkgB/lApTSMSNcpDEMpyuWqkLeQj1AI78ZSbD1BdaJNjMKbqysHXgcRocB7Y4f5xVBW54r1NvsMFcFNzozekbiC5lqQFSvcWTbP4LfrpsaYl510R7JQewtJW0iyI9gfMP2jkIczJNGsKJtZK9SGzc0LzCMzG/T5VxGhQqEIKHszWTBOUgZbEoDj2fsQaCrdaTVjYW35eSaSas5vEfuBhahwyHkI5VuD/Yw898AhfBDHTq5/a03KuYU6BYRbjDpTnWlP5pvb4D54JlnVdSd+R+WLMZ+r2RUOLgvU+Stm0ksIcnSSM4fSqaRomANzZygzoXtLDRoeBgjbj5IcqhMMLSdsHqPY3BH/nGPChqu+aLNLpAAOKid02L/G9drrkjiPDYApHrUdHsMnIRjY3aQf8X3JhU5l0p1UL3vDlVIpneRcK8XLtfiB4FfwKlSDJhuzf18G+WdCvnx7Es7Zr9g1uYSTSk3EwV6si+RYMa5dlMkwbV7C2gShRsMcHA4Wymn+h2SIn43CZzNLQOHT14yLNHNn3hOymawohwJ6ck5Y0J533wTxltR252UT12Pv1jIfE4PTIPp3ukS0/CH8zTfQcD32hzXhmXX4pxbjBa8wqQCSVXE9i/gwAsuARYxccILZmSGhATgHLhfPkbipRl7QqK+NiYccN8ipYEA1O7+/VnWJX+6P0s+BOxCWT3kiPf91D4Gc+A8tk0PYUKh+cgJFQ90GXqehN4af2dAhcVnyPPCw+1Ic60a6ZL/xfJ6ZgGco0542VtSvufHiEWzE/6vBeyO6v+b4++qlSz6ivoGBoQ2qg9TJjXRwcXuALfpZkVIR6xgXT3Pf09n3hw30w+ZtzhDXoF3susalfw9juJ1Ak58RgN9kMg26UN02y80UJ+x2CQ0Udr7Pst2CR/aouMHwl1yiaQTTCRNRzyW4CI9JSB3quyUR8zzxZu3cfRs2kTtuwDoSbRvr7EK4nzy7ZTn9CujJqgaytp8r1k9sI/Q523rj7Botvsw6mXY1DgsJA2zPHMVmCV/pRC0O9e6GXPUUC5V4mdITUOAtr1ckJ/yA+lXEdtRZz7glzsc6gmyDcsMkJtNh2xRVAAk78ihDjGKAZ2d9ahDMEMMzNwAAzK8fDRt81QHcYaB4hiD9LZ1HDmzS4uys1SsMkYoMG6DV/31IzS0eDtCJ1I58J3fOfxUWnonqKpTZo3gAaLxEFb0/O41j8/8OhRd1UOIvPB0gx9MK8GpVMk1FR2HX40J73ljxMduvGtU53J4bzIMUzQuFqgftNQ/NC/MsGw2SWbGwWWJCfukSkibWYbO3ysRBYgj9X+DUwxelzKuXrYkC2g52NrlRAOieCnrr5FPn2y4qzxyzDwJPUIHDBk8nNnMVocp33OPBNIwsKu2mWAcNDxJft0XZzrzDFqNT0Z27DiV0JjlfF5E0/69dFk2QXRploOlkthxOMayymMBdFYG/pvv6IXpE4Qdih2hb2whdykNMqjoMCZiGe3bcs1j079776jNKYNhL6NcCcEIltMb5C9PeuCqDzRkUkbYliYUWxSpz3HCEGzLwAMwn3Kk719S+2+vaat+X6XPR6Xac73JaDz6lReW65a5dnaYNO5fntmcxOca0XC210tU9Z4L9lYpxRr+5rH284lun0+yvp5S1pD607gGiIL42znFkkYR6udBxumx/7+J8reYv0JPi+us/Xuio8YV7Mew1edgznowSaVwzA1MFVTgpxr0shUJvC1AeNrmAuu3n7TF0CiSjz+I5C/RqitgnaUEQCa96gLsFBETG7ohkqjX5lkwOsbxg9d9o8wA4+3nRulxjtgUN0+SPZ8hA9PwBEnVm75DVqwnngsTBHynOgeMsh9tYJsVEoeG/44XI9+G3tvcYN5R+mvw0C3+fJvV4UU9Wt1hUAzgGUyD8saFbMpnNPOG64N1JEbjcyYM9UHa8ZRtl9e/PW1p1+1ApNuHXIuv06EX14sjAnUeWqviT7kbqvYc2FWdffQolQrXGp0Gp3OkK05oyBdPjdnpD9hy209mZ1p/KQaR/WX1zWHVDsekHoz7cJTPIM2k0KbmagLJgRHQy0r8l3xUhxfIAKVhtuPjPwmMig7MvgSj9lwfqOn4w9nrlXzH/NSW3tt96FPKsy7EyrBUdhe3RNEgAAqv09S1nN2b7Ovwpk8HD45nGWjmphQp5Lm67M0DL7pw41s+BUgEI+c5pXfEtsRCKxl08WjgDIQ5Yb8VK9cpwDLdOPA9pl8QHm/xkHL18W+rguxVx3HntyGTTAYYgCiF1Vzbd+4vxU6e72PyHAFlLbwUxQ3nsXWyOfFaMfxgCYZim17JUqS8D5XtLKVRvCrqPFTPw/5skxCFZ1Y/TUaIEz92pLcacwXFTPRkR3shmQQMvP+il89GL/CMH2mg0ZmuyIbk/8how9vqFi/OvduefO6BCclFNhbuuIL81SjUHOHO5f9WQsEPPpS1UKBgFqWTp3JaL/KwWcwqV+aa5lQQWRp2greikSQk3x+DHhULOatvJiJsXgYo/RsRMGzcPv83CkfqCSOJRZll4rB85Vv+k3KGl1dW8ox6t6Nb5SIshpSkBHksBJz8y0gVTqhMFavjfHcod+NY2ORbx8RbsMmUe0FaOrzp/GFIXh50CuqlWsD9Gqb/5rAWzIa6dKhp+gAAAAA==';
+/* 默认名迁移：仅当仍是旧默认名且未上传自定义形象时改尤诺，用户改过的名字/素材不动 */
+try{const p=profile();
+ if(p&&p.name==='小序'&&!p.calm&&!p.happy&&!p.tired&&!p.clear){p.name='尤诺';commit()}}catch(e){}
+const origAvatar68=avatar;
+avatar=function(state,p){
+ state=state||stateNow();p=p||profile();
+ /* 完全可自定义：用户上传形象/素材包优先，原逻辑不变 */
+ if(p[state]||p.calm)return origAvatar68(state,p);
+ const badge=state==='tired'?'☾':(state==='happy'||state==='clear')?'✦':'✧';
+ return '<span class="pface younuo68 skin'+p.costume+' '+state+(p.round?' circle':'')+'" style="width:'+p.size+'px;height:'+p.size+'px">'
+  +'<img alt="尤诺" decoding="async" src="'+YOUNUO68+'"><span class="y68badge" aria-hidden="true">'+badge+'</span></span>';
+};
+try{window.avatar=avatar}catch(e){}
+/* S6 弹窗关闭焦点返回触发元素 */
+let lastFocus68=null;
+document.addEventListener('focusin',e=>{if(!e.target.closest('dialog'))lastFocus68=e.target});
+document.addEventListener('close',e=>{if(e.target.tagName==='DIALOG'&&lastFocus68&&document.contains(lastFocus68))lastFocus68.focus()},true);
+window.__younuo68={avatar:YOUNUO68.slice(0,30)};
+try{render()}catch(e){}
+})();
+</script>
+
+<script>
+/* 3.6.18 功能优化：Alt+1..5 切主页面（桌面效率，手机无影响）；输入框内不触发 */
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||!e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.target.matches('input,textarea,select,[contenteditable]'))return;
+ const pages=['day','all','journal','habit','settings'],i=+e.key-1;
+ if(i>=0&&i<pages.length){e.preventDefault();const b=document.querySelector('#bottom [data-do="page35"][data-id="'+pages[i]+'"]')||document.querySelector('#mainNav [data-do="page35"][data-id="'+pages[i]+'"]');if(b)b.click()}
+});
+</script>
+<style>
+/* 3.6.18 离线字体子集（Noto Sans CJK OFL，常用字 woff2 7.5MB）：双端一致排版，加载失败回退系统字体 */
+@font-face{font-family:'RixuNoto';src:url('fonts/noto-sans-sc-subset.woff2') format('woff2');font-display:swap}
+body{font-family:'RixuNoto',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
+</style>
+<script>
+/* 3.6.18 无AI一等公民：Ctrl+Enter 快速记录直接提交（省点按钮一步）；? 打开快捷键说明 */
+document.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ if(e.target.id==='quick'&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){
+   e.preventDefault();const f=document.querySelector('#fast');if(f)f.requestSubmit();return}
+ if(e.key==='?'&&!e.target.matches('input,textarea,select,[contenteditable]')&&!document.querySelector('dialog[open]')){
+   e.preventDefault();
+   showDialog('快捷键（不用 AI 也快）','<div class="pbox"><p>Ctrl+K 全局搜索<br>/ 聚焦快速记录<br>N 新建任务<br>Ctrl+Enter 快速记录直接提交<br>Alt+1..5 切换今日/清单/日记/习惯/设置<br>Esc 返回<br>?</p><p><small>快速记录支持自然语言：如「明早八点取药」「周五 15:00 开会 #工作 !高」，本地解析不联网。</small></p></div>');
+ }
+});
+</script>
+<script>
+/* 3.6.18 内置常用插件包：声明式、离线、可开关可删；仅首次无插件时种入，不覆盖用户插件 */
+(function(){try{
+ if(localStorage.getItem('rixu.builtinPlugins68'))return;
+ localStorage.setItem('rixu.builtinPlugins68','1');
+ if(customization.widgets&&customization.widgets.length)return;
+ const pack=[
+  {version:1,id:'water68',title:'喝水一杯',type:'add',text:'喝一杯水',permissions:['tasks.add'],paid:false,enabled:true},
+  {version:1,id:'expense68',title:'记账速记',type:'add',text:'记一笔账：',permissions:['tasks.add'],paid:false,enabled:true},
+  {version:1,id:'focus68',title:'专注25分钟',type:'add',text:'专注25分钟，不看手机',permissions:['tasks.add'],paid:false,enabled:true},
+  {version:1,id:'morning68',title:'晨间三件事',type:'add',text:'写下今天最重要的三件事',permissions:['tasks.add'],paid:false,enabled:false},
+  {version:1,id:'sleep68',title:'早睡习惯',type:'habit',text:'23:30前睡觉',permissions:['habits.add'],paid:false,enabled:false},
+  {version:1,id:'sport68',title:'运动习惯',type:'habit',text:'运动20分钟',permissions:['habits.add'],paid:false,enabled:false},
+  {version:1,id:'younuo68',title:'尤诺一句',type:'quote',text:'星辰、思考、陪伴、灵感。先做最小的一步。',permissions:[],paid:false,enabled:true},
+  {version:1,id:'newyear68',title:'距元旦',type:'countdown',text:'2027-01-01',permissions:[],paid:false,enabled:false},
+  {version:1,id:'img68',title:'图片转换',type:'tool',text:'image.convert',permissions:typeof imageKit35!=='undefined'?imageKit35.permissions:[],paid:false,enabled:false}
+ ];
+ setTimeout(()=>{keepCustom({...customization,widgets:pack}).then(()=>{try{render()}catch(e){}}).catch(()=>{try{localStorage.removeItem('rixu.builtinPlugins68')}catch(e){}})},900);
+}catch(e){}})();
+</script>
+<style>
+/* 3.6.18 手机美化：层级/质感/动效（Mobbin 产品级排版 + 60fps 动效纪律提取结构，不抄页面） */
+@media(max-width:820px){
+ body{letter-spacing:.01em}
+ .zcard,.jcard,.c42card{border-radius:20px;box-shadow:0 2px 10px rgba(30,40,60,.06),0 10px 28px rgba(30,40,60,.05);border:1px solid color-mix(in srgb,var(--rule35) 70%,transparent)}
+ .task{border-radius:16px;transition:transform .16s ease-out,background-color .16s ease-out}
+ .task:active{transform:scale(.99)}
+ button{transition:transform .14s ease-out,background-color .14s ease-out,box-shadow .14s ease-out}
+ button:active{transform:scale(.98)}
+ #bottom{backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  background:color-mix(in srgb,var(--surface35) 82%,transparent);border-top:1px solid color-mix(in srgb,var(--rule35) 60%,transparent)}
+ #bottom button[aria-current="page"]{color:var(--signal35);font-weight:700}
+ .todayTitle35 h1{letter-spacing:-.02em}
+ .pface.younuo68{box-shadow:0 4px 14px rgba(91,79,163,.28);border-radius:50%}
+ .pspeaker{border-radius:18px}
+ dialog{border-radius:24px;box-shadow:0 24px 60px rgba(20,25,45,.22)}
+ .zchips button,.chip35{border-radius:999px}
+}
+@media(prefers-reduced-motion:reduce){.task,button{transition:none}}
+</style>

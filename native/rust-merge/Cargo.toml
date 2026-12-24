@@ -1,0 +1,7 @@
+[package]
+name = "rixu-merge"
+version = "0.1.0"
+edition = "2021"
+# 为什么 Rust：导入合并/加密是性能与内存安全敏感核心，零 GC 可编译 Android/Windows 原生库与 CLI。
+# 零第三方依赖起步（手写最小 JSON 字段提取），避免供应链与包体膨胀；正式嵌入时再评估 serde。
+[dependencies]

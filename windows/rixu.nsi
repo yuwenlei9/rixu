@@ -5,14 +5,14 @@ Unicode True
 !include "LogicLib.nsh"
 
 !define APPNAME "日序"
-!define APPVER "3.6.17"
-!define APPBUILD "30617"
+!define APPVER "3.6.18"
+!define APPBUILD "30618"
 !define PUBLISHER "日序"
 !define EXENAME "日序.exe"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Rixu"
 
 Name "${APPNAME} ${APPVER}"
-OutFile "Rixu-Setup-3.6.17.exe"
+OutFile "Rixu-Setup-3.6.18.exe"
 InstallDir "$LOCALAPPDATA\Programs\日序"
 InstallDirRegKey HKCU "${UNINSTALL_KEY}" "InstallLocation"
 RequestExecutionLevel user
@@ -60,6 +60,10 @@ Section "日序" SecMain
   ; 覆盖升级：只替换程序文件，绝不触碰 %LocalAppData%\RixuExp 数据目录
   File /oname=日序.exe "rixu-app.exe"
   File "app.ico"
+  ; 离线资源包：字体子集/尤诺素材/壁纸（按需加载，不拖启动）
+  SetOutPath "$INSTDIR\assets"
+  File /r "assets-pack\*.*"
+  SetOutPath "$INSTDIR"
 
   ; 开始菜单 + 桌面快捷方式（蓝勾图标）
   CreateDirectory "$SMPROGRAMS\日序"
@@ -79,12 +83,13 @@ Section "日序" SecMain
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoRepair" 1
   ; 预估大小 KB（exe 约 69MB）
-  WriteRegDWORD HKCU "${UNINSTALL_KEY}" "EstimatedSize" 72000
+  WriteRegDWORD HKCU "${UNINSTALL_KEY}" "EstimatedSize" 105000
 SectionEnd
 
 Section "Uninstall"
   Delete "$INSTDIR\${EXENAME}"
   Delete "$INSTDIR\app.ico"
+  RMDir /r "$INSTDIR\assets"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
   Delete "$DESKTOP\日序.lnk"

@@ -2,9 +2,11 @@ using System.Drawing.Drawing2D;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Linq;
 using System.Text.Json;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
+using Microsoft.Win32;
 
 namespace RixuExp;
 
@@ -84,11 +86,17 @@ internal sealed class MainForm : Form
         openItem.Click += (_, _) => ShowMainWindow();
         var quickItem = new ToolStripMenuItem("快捷记录");
         quickItem.Click += (_, _) => ShowQuickRecord();
+        var autoItem = new ToolStripMenuItem("开机自启动") { CheckOnClick = true, Checked = AutostartEnabled() };
+        autoItem.Click += (_, _) => SetAutostart(autoItem.Checked);
+        var weItem = new ToolStripMenuItem("一键导出尤诺壁纸到 Wallpaper Engine");
+        weItem.Click += (_, _) => ExportWallpaperEngine();
         var exitItem = new ToolStripMenuItem("退出");
         exitItem.Click += (_, _) => Close();
 
         _trayMenu.Items.Add(openItem);
         _trayMenu.Items.Add(quickItem);
+        _trayMenu.Items.Add(autoItem);
+        _trayMenu.Items.Add(weItem);
         _trayMenu.Items.Add(new ToolStripSeparator());
         _trayMenu.Items.Add(_nextItem);
         _trayMenu.Items.Add(new ToolStripSeparator());
@@ -108,6 +116,64 @@ internal sealed class MainForm : Form
                 _pendingOpen = null;
             }
         };
+    }
+
+    // 开机自启动（与手机自启动入口对齐）：写当前用户 Run 键，无需管理员
+    private static bool AutostartEnabled()
+    {
+        try { using var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");
+              return k?.GetValue("Rixu") != null; } catch { return false; }
+    }
+    private static void SetAutostart(bool on)
+    {
+        try { using var k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");
+              if (on) k.SetValue("Rixu", "\"" + Application.ExecutablePath + "\"");
+              else k.DeleteValue("Rixu", false); } catch { /* 注册表不可写时静默，不影响主功能 */ }
+    }
+
+    // Wallpaper Engine 一键接入：检测 Steam 安装 -> 写 web 壁纸包到 myprojects -> 尝试应用
+    private void ExportWallpaperEngine()
+    {
+        try
+        {
+            string? steam = null;
+            using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam"))
+                steam = k?.GetValue("SteamPath") as string;
+            string[] candidates = {
+                steam != null ? Path.Combine(steam, "steamapps", "common", "wallpaper_engine") : "",
+                @"C:\Program Files (x86)\Steam\steamapps\common\wallpaper_engine",
+                @"D:\SteamLibrary\steamapps\common\wallpaper_engine",
+            };
+            string? we = candidates.FirstOrDefault(d => d.Length > 0 && Directory.Exists(d));
+            if (we == null)
+            {
+                MessageBox.Show("没检测到 Wallpaper Engine 安装。请先在 Steam 安装并运行一次 Wallpaper Engine，再点这个菜单。", "日序", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            string proj = Path.Combine(we, "projects", "myprojects", "rixu-younuo");
+            Directory.CreateDirectory(proj);
+            string assets = Path.Combine(AppContext.BaseDirectory, "assets");
+            string img = Path.Combine(assets, "younuo-outfits", "cream-sweater.png");
+            if (File.Exists(img)) File.Copy(img, Path.Combine(proj, "younuo.png"), true);
+            File.WriteAllText(Path.Combine(proj, "project.json"),
+                "{\"title\":\"日序 · 尤诺\",\"type\":\"web\",\"file\":\"index.html\",\"preview\":\"younuo.png\",\"description\":\"尤诺陪伴壁纸（日序导出）\",\"general\":{\"properties\":{}}}");
+            File.WriteAllText(Path.Combine(proj, "index.html"),
+                "<!doctype html><meta charset=utf-8><style>html,body{margin:0;height:100%;background:linear-gradient(160deg,#26337a,#8b7fd4)}img{position:fixed;right:4vw;bottom:0;height:92vh;object-fit:contain;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}.t{position:fixed;left:5vw;top:8vh;color:#fff;font:600 42px system-ui}.s{position:fixed;left:5vw;top:calc(8vh + 60px);color:#e6e2ff;font:20px system-ui}</style><div class=t>日序 · 尤诺</div><div class=s>星辰、思考、陪伴、灵感</div><img src=younuo.png>");
+            string exe = Path.Combine(we, "wallpaper64.exe");
+            if (!File.Exists(exe)) exe = Path.Combine(we, "wallpaper32.exe");
+            bool applied = false;
+            if (File.Exists(exe))
+            {
+                try { System.Diagnostics.Process.Start(exe, "-control openWallpaper -file \"" + Path.Combine(proj, "project.json") + "\""); applied = true; } catch { }
+            }
+            MessageBox.Show(applied
+                ? "已导出并尝试应用「日序 · 尤诺」壁纸。若没切换，在 Wallpaper Engine 里选「我的壁纸」中的日序 · 尤诺。"
+                : "已导出到 Wallpaper Engine 我的壁纸：「日序 · 尤诺」，在 Wallpaper Engine 里点选应用。", "日序", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("导出失败：" + ex.Message, "日序", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 
     private async Task InitWebViewAsync()
@@ -141,9 +207,23 @@ internal sealed class MainForm : Form
                 }
                 else
                 {
-                    e.Response = env.CreateWebResourceResponse(
-                        new MemoryStream(Array.Empty<byte>()), 404, "Not Found",
-                        "Content-Type: text/plain; charset=utf-8");
+                    // 离线资源包（字体/尤诺素材/壁纸）：从安装目录 assets/ 按需服务，不预加载不拖启动
+                    string rel = uri.AbsolutePath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
+                    string file = Path.Combine(AppContext.BaseDirectory, "assets", rel);
+                    if (File.Exists(file) && file.StartsWith(Path.Combine(AppContext.BaseDirectory, "assets")))
+                    {
+                        string mime = Path.GetExtension(file).ToLowerInvariant() switch
+                        { ".woff2" => "font/woff2", ".png" => "image/png", ".webp" => "image/webp", _ => "application/octet-stream" };
+                        e.Response = env.CreateWebResourceResponse(
+                            new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read), 200, "OK",
+                            "Content-Type: " + mime + "\r\nCache-Control: public, max-age=86400");
+                    }
+                    else
+                    {
+                        e.Response = env.CreateWebResourceResponse(
+                            new MemoryStream(Array.Empty<byte>()), 404, "Not Found",
+                            "Content-Type: text/plain; charset=utf-8");
+                    }
                 }
             };
 
