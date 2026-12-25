@@ -37,7 +37,7 @@
 </p>
 <p align="center"><img src="screenshots/desktop.png" width="82%" alt="电脑今日页"></p>
 
-> 截图全部使用示例数据，不含真实任务与账户余额。素材来源见 [docs/ASSETS.md](docs/ASSETS.md)。当前版本 **3.6.16**（build 30616，schema v7）。
+> 截图全部使用示例数据，不含真实任务与账户余额。素材来源见 [docs/ASSETS.md](docs/ASSETS.md)。当前版本 **4.0.0**（build 40000，schema v7）。
 
 ## 功能一览
 
@@ -94,7 +94,7 @@
 ## 安装
 
 ### Android
-下载 Release 里的 `Rixu-3.6.16.apk`，传到手机点开安装；覆盖升级直接装新版，数据保留。提示未知来源时允许本次安装即可。包名 `app.rixu.plan.exp`，自签名，未上架应用商店。**安装包未做商业代码签名，安装时出现未知来源 / 安全提示属正常现象**；请只从本仓库 Release 下载，并自行核对来源。
+下载 Release 里的 `Rixu-4.0.0.apk`，传到手机点开安装；覆盖升级直接装新版，数据保留。提示未知来源时允许本次安装即可。包名 `app.rixu.plan.exp`，自签名，未上架应用商店。**安装包未做商业代码签名，安装时出现未知来源 / 安全提示属正常现象**；请只从本仓库 Release 下载，并自行核对来源。
 
 ### Windows
 下载 Release 里的 `日序安装包.exe`，双击按中文向导安装（当前用户目录，无需管理员），自动建桌面与开始菜单快捷方式，带卸载程序。覆盖升级保数据。**安装包未签名，Windows SmartScreen 出现安全提示属正常现象**；确认文件来自本仓库 Release 后，选「更多信息 → 仍要运行」。需要 Edge WebView2 Runtime。
@@ -105,8 +105,8 @@
 
 | 文件 | SHA256 |
 |---|---|
-| `Rixu-3.6.16.apk` | `f8e61550cb61214a5a1099e81d125cd8b9267a4ccc83c4586ec288a540f929fc` |
-| `Rixu-Setup-3.6.16.exe` | `3ab4b6b19ef63338f851a2c9c6c5071244ecd2b09d827e9b103f529ae7ab8820` |
+| `Rixu-4.0.0.apk` | `fd7a76d3e7d4ec539d1ac10183c24338c229cabeed2d62c5de59377ecc912ff4` |
+| `Rixu-Setup-4.0.0.exe` | `ddcb5519d5304c38d997b6ea77e6d3549779b317fe8550ad1c114dad439dbc00` |
 | `日序安装包.exe` | `020c2d692d49d411d972d652268714f30421e33553055694984c62646b936e42` |
 
 ### 网页 / 单文件
