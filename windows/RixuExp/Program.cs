@@ -58,6 +58,25 @@ internal sealed class MainForm : Form
     private readonly ToolStripMenuItem _nextItem = new("下一项提醒：暂无") { Enabled = false };
     private string? _pendingOpen; // 点击气泡后回发，如 open:t:<id>
     private string _summaryNext = "无待提醒事项";
+    // 4.0 全局快捷键 Ctrl+Alt+R 快速记录（RegisterHotKey，冲突时静默降级为托盘菜单）
+    [DllImport("user32.dll")] private static extern bool RegisterHotKey(IntPtr hWnd, int id, uint fsModifiers, uint vk);
+    [DllImport("user32.dll")] private static extern bool UnregisterHotKey(IntPtr hWnd, int id);
+    private const int HotkeyId = 0x4001;
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        try { RegisterHotKey(Handle, HotkeyId, 0x0002 | 0x0001, 0x52); } catch { } // Ctrl+Alt+R
+    }
+    protected override void OnHandleDestroyed(EventArgs e)
+    {
+        try { UnregisterHotKey(Handle, HotkeyId); } catch { }
+        base.OnHandleDestroyed(e);
+    }
+    protected override void WndProc(ref Message m)
+    {
+        if (m.Msg == 0x0312 && m.WParam.ToInt32() == HotkeyId) { ShowQuickRecord(); return; }
+        base.WndProc(ref m);
+    }
     private bool _webReady;
 
     public MainForm(string title)
@@ -84,7 +103,7 @@ internal sealed class MainForm : Form
     {
         var openItem = new ToolStripMenuItem("打开日序");
         openItem.Click += (_, _) => ShowMainWindow();
-        var quickItem = new ToolStripMenuItem("快捷记录");
+        var quickItem = new ToolStripMenuItem("快捷记录 (Ctrl+Alt+R)");
         quickItem.Click += (_, _) => ShowQuickRecord();
         var autoItem = new ToolStripMenuItem("开机自启动") { CheckOnClick = true, Checked = AutostartEnabled() };
         autoItem.Click += (_, _) => SetAutostart(autoItem.Checked);

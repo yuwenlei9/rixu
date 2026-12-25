@@ -9,10 +9,10 @@
     <Nullable>enable</Nullable>
     <AssemblyName>日序</AssemblyName>
     <RootNamespace>RixuExp</RootNamespace>
-    <Version>3.6.20</Version>
-    <FileVersion>3.6.20.30620</FileVersion>
+    <Version>4.0.0</Version>
+    <FileVersion>4.0.0.40000</FileVersion>
     <Product>日序</Product>
-    <Description>日序 Windows 宿主（WebView2），build 3.6.20</Description>
+    <Description>日序 Windows 宿主（WebView2），build 4.0.0</Description>
     <!-- publish defaults (also passed on CLI) -->
     <PublishSingleFile>true</PublishSingleFile>
     <ApplicationIcon>app.ico</ApplicationIcon>

@@ -5,14 +5,14 @@ Unicode True
 !include "LogicLib.nsh"
 
 !define APPNAME "日序"
-!define APPVER "3.6.20"
-!define APPBUILD "30620"
+!define APPVER "4.0.0"
+!define APPBUILD "40000"
 !define PUBLISHER "日序"
 !define EXENAME "日序.exe"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Rixu"
 
 Name "${APPNAME} ${APPVER}"
-OutFile "Rixu-Setup-3.6.20.exe"
+OutFile "Rixu-Setup-4.0.0.exe"
 InstallDir "$LOCALAPPDATA\Programs\日序"
 InstallDirRegKey HKCU "${UNINSTALL_KEY}" "InstallLocation"
 RequestExecutionLevel user
